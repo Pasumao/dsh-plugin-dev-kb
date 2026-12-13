@@ -16,20 +16,20 @@ whenToUse: 开发 dsh 插件、查询 dsh 能力与 API、写 Tool、配置 cord
 
 ```
 kb/
-├── site/            线上站点完整镜像（中英双语 198 页，优先读这里）
-│   ├── guide/       入门：quickstart / providers / python-sdk / plugin-market / github-review / schedule / mcp-memory / network-proxy / public-deployments / desktop-uninstall-cleanup / session-control
+├── site/            线上站点完整镜像（中英双语 200 页，优先读这里）
+│   ├── guide/       入门：quickstart / providers / deepseek-chat-import / python-sdk / plugin-market / github-review / schedule / mcp-memory / network-proxy / public-deployments / desktop-uninstall-cleanup / session-control
 │   ├── develop/     basic(第一个插件/tool/config/publish)、framework(生命周期/服务/事件)、
 │   │                practice(能力分层/LLM适配器/动态装配)、cordis-tutorial(7章)
 │   ├── reference/   index(架构)、cordis-primer、capability-seams、agent-lifecycle、
 │   │                config-catalog、tool-catalog、api-gateway、cordis-api/(6)、cookbook/(6)、
 │   │                subsystems/(47，含 office-kit / account)
 │   └── en/          英文站镜像（结构与中文站一致）
-├── extra/           仓库内未发布到站点的补充文档（658 篇）：glossary、defensive-patterns/、core-guidelines/、
+├── extra/           仓库内未发布到站点的补充文档（840 篇）：glossary、defensive-patterns/、core-guidelines/、
 │                    module-graph、testing、postmortem/、i18n/、cookbook 与 subsystems 扩展、
 │                    upgrade-guide/(各版本升级指南)、persistence-changes/(持久化格式变更)、session-format-status
 ├── meta/
 │   ├── topics.md    ★ 主题导航：任务场景 → 要读的文件（先用这个）
-│   ├── search-index.json  全量检索索引（859 文件：path/url/title/字符数）
+│   ├── search-index.json  全量检索索引（1043 文件：path/url/title/字符数）
 │   ├── source.json  来源信息（commit/时间/统计）
 │   └── site-pages.txt     线上站点页面清单（随镜像重建同步生成）
 ├── INDEX.md         站点 URL ↔ 本地文件对照

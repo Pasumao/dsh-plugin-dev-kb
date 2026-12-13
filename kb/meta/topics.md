@@ -75,15 +75,15 @@
 ## 16. 中英对照
 - 英文站：`site/en/`（结构与中文站一致：`guide/`、`develop/`、`reference/`）；`INDEX.md` 有全部 URL ↔ 文件对照
 
-## 17. 使用指南进阶（GitHub Review / 定时任务 / MCP 记忆 / 网络代理）
-- `site/guide/github-review.md`（用 dsh 做 GitHub 代码评审）、`site/guide/schedule.md`（定时任务）、`site/guide/mcp-memory.md`（MCP 与长期记忆）、`site/guide/network-proxy.md`（代理后运行：HTTPS_PROXY 等环境变量、哪些路径保持直连）、`site/guide/public-deployments.md`（公共部署）、`site/guide/plugin-market.md`（插件市场与收录）、`site/guide/desktop-uninstall-cleanup.md`（Desktop 卸载清理）、`site/guide/session-control.md`（向另一个 Session 发消息：Web profile 启用 `session_send_message`，默认关闭）
+## 17. 使用指南进阶（GitHub Review / 定时任务 / MCP 记忆 / 网络代理 / 聊天记录导入）
+- `site/guide/deepseek-chat-import.md`（导入 DeepSeek 聊天记录与 Chat 模式）、`site/guide/github-review.md`（用 dsh 做 GitHub 代码评审）、`site/guide/schedule.md`（定时任务）、`site/guide/mcp-memory.md`（MCP 与长期记忆）、`site/guide/network-proxy.md`（代理后运行：HTTPS_PROXY 等环境变量、哪些路径保持直连）、`site/guide/public-deployments.md`（公共部署）、`site/guide/plugin-market.md`（插件市场与收录）、`site/guide/desktop-uninstall-cleanup.md`（Desktop 卸载清理）、`site/guide/session-control.md`（向另一个 Session 发消息：Web profile 启用 `session_send_message`，默认关闭）
 - 扩展：`site/reference/subsystems/schedule.md`、`extra/subsystems/todo.md`（仓库文档）
 
-## 17b. 版本升级与持久化变更（dsh 0.1.x → 0.2.x 重点）
+## 17b. 版本升级与持久化变更（dsh 0.1.x → 0.3.x 重点）
 - `extra/upgrade-guide/`（逐版本升级指南目录，自 v0.1.7-rc.2 起持续追加，**以目录实际清单为准、最新版读最新目录**；含 schedule-bundle-retired、remove-runtime-invariants、subpath-plugin-display-manifest、working-directory 工具移除、create_worktree 合并为 enter/exit_worktree 等变更）
 - `extra/persistence-changes/`（持久化格式变更记录与历史格式，含 releases/、historical-formats/）
 
 ## 检索技巧
-- 全量索引：`meta/search-index.json`（859 个文件的 path/url/title/字符数）
+- 全量索引：`meta/search-index.json`（1043 个文件的 path/url/title/字符数）
 - 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 385KB，最大）、`site/reference/config-catalog.md`（约 295KB）、`extra/subsystems/forge.zh.md`（约 160KB）、`extra/module-graph.md`（约 145KB）、`site/reference/tool-catalog.md`（约 115KB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 170KB 以上
 - 常用检索关键词：`ctx.effect`、`ctx.on`、`ctx.tools.register`、`inject`、`Service Definition`、`cordis.yml`、`SessionEventMap`

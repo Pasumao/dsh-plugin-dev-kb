@@ -25,7 +25,7 @@ One page per subsystem of the DeepSeek Harness: what it is, the data structures 
 | [session.md](./session.md) | the full `SessionEventMap` variant catalog, `TurnEndReason`, `deriveMessages()`, execution enclosure, and standalone events |
 | [working-directory.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/working-directory.md) | Session execution directories, durable changes, recovery, and user context |
 | [worktrees.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/worktrees.md) | Experimental Git branch and checkout creation under existing permissions |
-| [environment.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/environment.md) | Tool functions run in a daemon on another machine, with host handler calls |
+| [exec-host.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/exec-host.md) | Tool functions run in a daemon on another machine, with host handler calls |
 | [forge.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/forge.md) | Experimental code host change requests: provider contract, shared status polling, and Session bindings |
 | [persistence.md](./persistence.md) | the durability seam: `SessionPersistence`, the JSONL provider, `session/flush`, crash recovery, `SessionHeader` |
 | [settings.md](./settings.md) | the user-settings seam: `SettingsNamespace` registration, layered resolution (defaults → composition `base` → user document), owner scopes, hot commits |

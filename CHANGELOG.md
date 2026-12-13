@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.8.7] - 2026-12-13
+
+知识库内容同步批：`npm run refresh-kb` 把快照从上游 master `4b399c3`（2026-11-25）推进到
+`bb6cdc3`（2026-12-13）。这轮上游变更很大：已发布到 dsh `0.3.0-rc.1`（vendor 升到 cordis 4.2.0 /
+schemastery 3.20.0），文档目录重构为 `docs/user/` 分层（站点路由不变，`kb/site/` 布局不变）。
+
+- **站点镜像 198 → 200 页**：新增 `guide/deepseek-chat-import`（导入 DeepSeek 聊天记录与 Chat 模式，
+  中英双语 + 12 张截图，图片总数 4 → 16）。
+- **补充文档 658 → 840 篇**：新增 `subsystems/` 的 exec-host / im / read-aloud / shared-texture、
+  `core-guidelines/prompt`、2026-10-19～2026-12-07 的 `persistence-changes/`，以及
+  `upgrade-guide/` 的 v0.2.3-alpha.2、alpha.3、alpha.4 与 v0.3.0-alpha.1 目录
+  （后者记录 `@deepseek-ai/dsh-client-ui-rewind` 移除；alpha.4 含 declarative agents 配置移除、
+  subagent continuable provider、session-panel activities API 等变更）。
+- **索引 859 → 1043 文件**（中文索引 427 → 519；英文 522）。
+- **统计数字对齐**：`package.json` 描述、README 中英版、知识库技能、`kb/README.md`、
+  `kb/meta/topics.md` 全部更新为新数字；topics 补 `deepseek-chat-import` 导航，升级段落改为
+  「0.1.x → 0.3.x 重点」。
+- **`scripts/smoke.mjs`**：新指南目录落地后，`matchUpgradeGuide` 的预发布断言
+  `0.2.3-alpha.9` 预期由 `v0.2.3-alpha.1` 更新为 `v0.2.3-alpha.4`；47 项冒烟全绿。
+- **宿主提示**：本机 desktop 仍是 dsh `0.2.2-rc.5`，知识库快照已覆盖 0.3.x 变更；版本横幅与技能
+  都按「快照可能领先宿主，以安装包为准」处理。
+
 ## [1.8.6] - 2026-11-25
 
 现代化 + 校对批，全部在宿主 dsh `0.2.2-rc.5` 上核实。**知识库内容没有变化**：`npm run refresh-kb`

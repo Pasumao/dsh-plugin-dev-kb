@@ -1,6 +1,6 @@
 # DeepSeek Harness 文档索引
 
-> 由 `scripts/rebuild-index.mjs` 自动生成。共 198 个站点页面（中英双语），另有 788 个补充文档在 `extra/`。
+> 由 `scripts/rebuild-index.mjs` 自动生成。共 200 个站点页面（中英双语），另有 840 个补充文档在 `extra/`。
 
 ## 中文站点（根路径）
 
@@ -14,6 +14,7 @@
 
 | 页面 | 站点 URL | 本地文件 |
 | --- | --- | --- |
+| 导入 DeepSeek 对话 | [https://deepseek-harness.github.io/deepseek-harness/guide/deepseek-chat-import](https://deepseek-harness.github.io/deepseek-harness/guide/deepseek-chat-import) | `site/guide/deepseek-chat-import.md` |
 | 卸载 DSH 桌面端 | [https://deepseek-harness.github.io/deepseek-harness/guide/desktop-uninstall-cleanup](https://deepseek-harness.github.io/deepseek-harness/guide/desktop-uninstall-cleanup) | `site/guide/desktop-uninstall-cleanup.md` |
 | 通过 GitHub Webhook 创建评审会话 | [https://deepseek-harness.github.io/deepseek-harness/guide/github-review](https://deepseek-harness.github.io/deepseek-harness/guide/github-review) | `site/guide/github-review.md` |
 | 连接第三方记忆 MCP 服务 | [https://deepseek-harness.github.io/deepseek-harness/guide/mcp-memory](https://deepseek-harness.github.io/deepseek-harness/guide/mcp-memory) | `site/guide/mcp-memory.md` |
@@ -153,6 +154,7 @@
 | Configure persistent plugins from a prompt | [https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/dynamic-cordis](https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/dynamic-cordis) | `site/en/develop/practice/dynamic-cordis.md` |
 | Three-role capability design | [https://deepseek-harness.github.io/deepseek-harness/en/develop/practice](https://deepseek-harness.github.io/deepseek-harness/en/develop/practice) | `site/en/develop/practice/index.md` |
 | LLM adapters | [https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/llm-adapter](https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/llm-adapter) | `site/en/develop/practice/llm-adapter.md` |
+| Import DeepSeek chats | [https://deepseek-harness.github.io/deepseek-harness/en/guide/deepseek-chat-import](https://deepseek-harness.github.io/deepseek-harness/en/guide/deepseek-chat-import) | `site/en/guide/deepseek-chat-import.md` |
 | Uninstall DSH Desktop | [https://deepseek-harness.github.io/deepseek-harness/en/guide/desktop-uninstall-cleanup](https://deepseek-harness.github.io/deepseek-harness/en/guide/desktop-uninstall-cleanup) | `site/en/guide/desktop-uninstall-cleanup.md` |
 | Create review Sessions from GitHub webhooks | [https://deepseek-harness.github.io/deepseek-harness/en/guide/github-review](https://deepseek-harness.github.io/deepseek-harness/en/guide/github-review) | `site/en/guide/github-review.md` |
 | Connect a third-party memory MCP server | [https://deepseek-harness.github.io/deepseek-harness/en/guide/mcp-memory](https://deepseek-harness.github.io/deepseek-harness/en/guide/mcp-memory) | `site/en/guide/mcp-memory.md` |
@@ -236,5 +238,5 @@
 
 ---
 
-*站点页面：198（中文 99，英文 99）*
+*站点页面：200（中文 100，英文 100）*
 

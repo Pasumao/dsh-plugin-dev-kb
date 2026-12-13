@@ -11,9 +11,9 @@ kb/
 ├── INDEX.md          全部页面的 站点 URL ↔ 本地文件 对照索引（自动生成）
 ├── site/             线上站点的完整镜像（中英双语，链接已按站点路由重写）
 │   ├── index.md            中文首页（/deepseek-harness/）
-│   ├── guide/              入门：quickstart / providers / python-sdk / github-review / schedule /
-│   │                       mcp-memory / network-proxy / public-deployments / plugin-market /
-│   │                       desktop-uninstall-cleanup / session-control
+│   ├── guide/              入门：quickstart / providers / deepseek-chat-import / python-sdk /
+│   │                       github-review / schedule / mcp-memory / network-proxy /
+│   │                       public-deployments / plugin-market / desktop-uninstall-cleanup / session-control
 │   ├── develop/            开发：basic(第一个插件/tool/config/publish)、
 │   │                       framework(生命周期/service/事件)、practice、cordis-tutorial(7 章)
 │   ├── reference/          参考：架构、capability-seams、config-catalog、tool-catalog、
@@ -35,7 +35,7 @@ kb/
     ├── topics.md           主题导航：任务场景 → 要读的文件
     ├── search-index.json   全量检索索引（path / url / title / 字符数）
     ├── source.json         来源信息：仓库 commit、抓取时间、统计
-    └── site-pages.txt      线上站点页面清单（由投影结果生成，198 页）
+    └── site-pages.txt      线上站点页面清单（由投影结果生成，200 页）
 ```
 
 ## 插件开发学习路径（从 `site/` 开始）
@@ -88,6 +88,6 @@ node scripts/rebuild-index.mjs
 
 ## 统计
 
-- 站点页面：198 个 Markdown，4 张图片
-- 补充文档：788 个 Markdown（`extra/`）
-- 来源 commit：`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`（master，2026-12-07 同步）
+- 站点页面：200 个 Markdown，16 张图片
+- 补充文档：840 个 Markdown（`extra/`）
+- 来源 commit：`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`（master，2026-12-13 同步）

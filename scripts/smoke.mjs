@@ -38,7 +38,7 @@ check(host2?.version === '0.2.0-rc.2' && host2?.source === '@deepseek-ai/dsh', `
 check(matchUpgradeGuide(kbDir, host2.version) === 'v0.2.0-rc.2', 'matchUpgradeGuide 精确命中 v0.2.0-rc.2')
 check(matchUpgradeGuide(kbDir, '0.2.1-rc.99') === 'v0.2.1-rc.4', 'matchUpgradeGuide 取 ≤ 宿主的最大指南（rc.99 → rc.4）')
 check(matchUpgradeGuide(kbDir, '0.2.2-rc.5') === 'v0.2.2-rc.5', 'matchUpgradeGuide 精确命中 v0.2.2-rc.5')
-check(matchUpgradeGuide(kbDir, '0.2.3-alpha.9') === 'v0.2.3-alpha.1', 'matchUpgradeGuide 预发布序取 ≤ 宿主的最大指南（alpha.9 → alpha.1）')
+check(matchUpgradeGuide(kbDir, '0.2.3-alpha.9') === 'v0.2.3-alpha.4', 'matchUpgradeGuide 预发布序取 ≤ 宿主的最大指南（alpha.9 → alpha.4）')
 const banner = versionBanner(kbDir, host2)
 check(!!banner && banner.includes('0.2.0-rc.2') && banner.includes('upgrade-guide/v0.2.0-rc.2/'), 'versionBanner 含版本 + 指南路径')
 check(banner.includes('之后引入的变更'), 'versionBanner 说明指南目录记录的是该版本之后的变更')
