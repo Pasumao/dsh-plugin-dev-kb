@@ -5043,19 +5043,19 @@
   "path": "kb/INDEX.md",
   "url": "",
   "title": "DeepSeek Harness 文档索引",
-  "chars": 46454
+  "chars": 46914
  },
  {
   "path": "kb/meta/topics.md",
   "url": "",
   "title": "主题导航（Topics）",
-  "chars": 6267
+  "chars": 6341
  },
  {
   "path": "kb/README.md",
   "url": "",
   "title": "DeepSeek Harness 文档知识库",
-  "chars": 4772
+  "chars": 4796
  },
  {
   "path": "kb/site/develop/basic/config.md",
@@ -5373,7 +5373,7 @@
   "path": "kb/site/en/reference/config-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/config-catalog",
   "title": "Plugin Config Catalog",
-  "chars": 355755
+  "chars": 355893
  },
  {
   "path": "kb/site/en/reference/cookbook/adding-a-package.md",
@@ -5469,7 +5469,7 @@
   "path": "kb/site/en/reference/persistence-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/persistence-catalog",
   "title": "Session Persistence Event Catalog",
-  "chars": 414153
+  "chars": 414395
  },
  {
   "path": "kb/site/en/reference/subsystems/approval.md",
@@ -5511,7 +5511,7 @@
   "path": "kb/site/en/reference/subsystems/core.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/core",
   "title": "Core",
-  "chars": 61799
+  "chars": 61829
  },
  {
   "path": "kb/site/en/reference/subsystems/credentials.md",
@@ -5865,7 +5865,7 @@
   "path": "kb/site/reference/config-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/config-catalog",
   "title": "插件配置目录",
-  "chars": 354515
+  "chars": 354653
  },
  {
   "path": "kb/site/reference/cookbook/adding-a-package.md",
@@ -5961,7 +5961,7 @@
   "path": "kb/site/reference/persistence-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/persistence-catalog",
   "title": "会话持久化事件目录",
-  "chars": 397046
+  "chars": 397288
  },
  {
   "path": "kb/site/reference/subsystems/approval.md",
@@ -6003,7 +6003,7 @@
   "path": "kb/site/reference/subsystems/core.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/core",
   "title": "核心",
-  "chars": 55118
+  "chars": 55148
  },
  {
   "path": "kb/site/reference/subsystems/credentials.md",
