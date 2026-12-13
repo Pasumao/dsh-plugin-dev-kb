@@ -20,12 +20,13 @@
 装了这个插件，agent 写插件时自动加载知识库，按任务场景定位文档，不用再翻网页；
 ② 附带 `dsh-dev-sandbox` 技能：自建独立沙箱 profile 开发沙箱工作流（沙箱名由 agent 按任务自定），
 开发中的插件隔离运行，agent 自主启动 / 重启 / 冒烟验证，插件崩了不影响主力 dsh；
-③ `dsh_kb_search` 工具（1.6.0 起）：知识库本地打分检索，一次调用返回命中文件 + 行号 + 上下文片段；
+③ `dsh_kb_search` 工具（1.6.0 起；1.9.0 起改为 BM25 打分、中文自动分词并附原文链接）：知识库本地检索，一次调用返回命中文件 + 行号 + 上下文片段；
 ④ `dsh-upgrade-assistant` 技能（1.7.0 起）：升级 dsh 版本时，agent 自动读官方升级指南与持久化变更记录，
 生成迁移检查清单、预判插件兼容闸门与回滚方案；
 ⑤ 版本感知横幅 + `dsh_kb_read` 工具（1.8.0 起）：工具输出自动标注「知识库快照 vs 宿主 dsh 版本」差异
 并给出对应升级指南（desktop 形态从桌面壳 `app.asar` 读真实核心版本，避免 profile 层共享副本落后导致误报，
-读不到时横幅会说明已回退；CLI / web 形态自 1.8.6 起从宿主进程入口读版本）；按路径 + 行号窗口局部阅读原文，防大文件整读、自动提示中英对照；
+读不到时横幅会说明已回退；CLI / Web 形态自 1.8.6 起从宿主进程入口读版本；1.9.0 起升级类查询按宿主版本调权、快照超 14 天未更新会提醒刷新）；
+按路径 + 行号窗口局部阅读原文，防大文件整读、自动提示中英对照；
 ⑥ `dsh-plugin-starter` 技能（1.8.0 起）：从零新建合规 dsh 插件的脚手架指南（骨架清单 / 兼容闸门 / 收录门槛 / 验证闭环）。
 
 ## 这是什么
@@ -38,12 +39,19 @@
 - **开发沙箱**：`skills/dsh-dev-sandbox.md` 技能提供自建独立沙箱 profile 工作流（沙箱名 agent 按任务
   自定，不与主力 profile 重名）——初始化（兼容闸门 / link: 挂载）、后台启动（自选空闲端口）、自主重启、headless 冒烟验证，
   全程 agent 闭环，不要求用户重启。
-- **本地检索工具**：`dsh_kb_search` 工具在知识库上做打分检索（标题 / 路径 / 正文多词加权），
-  一次调用返回命中文件路径、行号与上下文片段；支持 `scope: api`（只搜 API 签名/目录类文档）、
-  `lang: en`、空 query 返回主题导航。索引惰性构建于内存（中文索引 519 个文件，构建约 60–80ms），只读不写。
+- **本地检索工具**：`dsh_kb_search` 在知识库上做 BM25 打分检索（k1=1.2、b=0.75；标题 4 / 路径 2.5 /
+  正文 1 字段加权 + IDF + 长度归一），中文查询按二元切分——「怎么给插件加设置页」这类不加空格的自然语言
+  问法不再 0 命中；一次调用返回命中文件路径、行号、上下文片段与**原文链接**（site 文档 → 线上文档站，
+  extra 文档 → GitHub 原文）；`ctx.tools.register`、`SessionEventMap` 这类 API 名查询按文档类别加权，
+  参考文档优先于准则 / 复盘类；支持 `scope: api`（只搜 API 签名/目录类文档）、`lang: en`、空 query
+  返回主题导航。索引惰性构建于内存（中文索引 523 个文件，构建约 0.4s，单次检索毫秒级），只读不写。
+- **中英术语桥（1.9.0 起）**：中文问法能召回到英文标题 / 路径的文档（设置 → settings），英文问法也能
+  加分到中文正文；扩展词低权重（正文 0.35、标题/路径 0.9），只作补充召回。仍是词项匹配——**不是语义
+  （向量）检索**。
 - **版本感知（1.8.0 起）**：工具输出自带横幅——宿主 dsh 版本 vs 知识库 master 快照可能存在的
   API 差异，并给出对应的 `extra/upgrade-guide/<vX.Y.Z>` 指南路径（该目录收录的是此版本之后引入的变更，
-  部分可能尚未进入当前宿主）；探测失败自动降级（无横幅不报错）。
+  部分可能尚未进入当前宿主）；1.9.0 起升级类查询按「指南版本 vs 宿主版本」调整排序（与宿主相关的指南
+  优先，比宿主新的快照只作预告），快照超过 14 天未更新时横幅提醒刷新。探测失败自动降级（无横幅不报错）。
 - **局部阅读工具（1.8.0 起）**：`dsh_kb_read` 按 `path`/`offset`/`limit` 行号窗口读原文，
   带行号输出、防大文件整读、拒绝越界路径，自动提示中英对照路径与续读位置。
 
@@ -55,6 +63,7 @@
 - **每周自动同步**：GitHub Action 定时从上游 master 刷新（见顶部「kb sync」badge 可查同步日期与 commit）；
 - **agent 友好**：`dsh-plugin-dev-kb` 技能让 dsh 在插件开发任务中自动加载知识库；
   `dsh_kb_search` 工具一次调用完成检索定位；`kb/meta/topics.md` 按任务场景映射要读的文件，`kb/meta/search-index.json` 提供全量检索；
+- **技能统计随快照更新**：技能正文里的页数 / 篇数 / 索引条目 / commit / 快照日期由占位符在注册时从 `kb/meta/` 实测填充，`refresh-kb` 同步后不需要手改技能；
 - **人侧可用**：直接浏览 `kb/` 目录，或打开 `kb/INDEX.md` 按 URL 对照查阅；
 - 零运行时依赖；两个工具（`dsh_kb_search` / `dsh_kb_read`）为纯 Node 本地实现（不联网、不写文件）。
 
@@ -73,7 +82,7 @@
 
 - 不读取环境变量，不需要 API Key / token，不写配置文件；
 - 挂载后 `skills/dsh-plugin-dev-kb.md` 等 4 个技能在会话启动时进入可用技能列表，自动生效；
-- `dsh_kb_search` / `dsh_kb_read` 两个工具随宿主启动注册，首次调用时构建索引（毫秒级）；
+- `dsh_kb_search` / `dsh_kb_read` 两个工具随宿主启动注册，首次调用时构建索引（中文索引约 0.4s，仅首次）；
 - 两个开关相互独立，都为 `false` 时只保留技能。要关闭，在 profile 的 `cordis.patch.yml`
   （或各 profile 共享的 `$DSH_HOME/cordis.patch.yml`）里用**与本插件 bundle 行相同的 id** 写一条覆盖行：
 
@@ -138,8 +147,8 @@ dsh-plugin-dev-kb/
 │   ├── dsh-dev-sandbox.md        开发沙箱工作流
 │   ├── dsh-upgrade-assistant.md  dsh 升级助手
 │   └── dsh-plugin-starter.md     新建插件脚手架
-├── scripts/           refresh-kb / rebuild-index / selfcheck / smoke
-├── lib/               插件入口与工具实现（index / kb-search / kb-version）
+├── scripts/           refresh-kb / rebuild-index / selfcheck / smoke / kb-eval / asar-fixture
+├── lib/               插件入口与工具实现（index / kb-search / kb-version / kb-glossary / kb-stats）
 ├── kb/
 │   ├── site/          站点镜像：guide/ develop/ reference/（+ en/ 英文站）
 │   ├── extra/         仓库补充文档：glossary、defensive-patterns、module-graph、upgrade-guide/、persistence-changes/、postmortem/、i18n/ …
@@ -163,11 +172,12 @@ dsh-plugin-dev-kb/
 
 ## 自检
 
-发布前跑结构自检与离线冒烟（零依赖、不改仓库文件）：
+发布前跑结构自检、离线冒烟与排序回归（零依赖、不改仓库文件）：
 
 ```powershell
 npm run selfcheck   # 结构完整 + 入口 / bundle patch 存在性 + 派生清单与镜像一致
-npm run smoke        # 假 harness 真执行两个工具：版本探测、技能 / 工具注册、入参兜底
+npm run smoke       # 假 harness 真执行两个工具：版本探测、技能 / 工具注册、入参兜底
+npm run kb-eval     # 29 条标准问题的排序回归基准（首位 / top-3 断言，不通过时打印实际排名）
 ```
 
 ## 更新知识库

@@ -1,5 +1,74 @@
 # Changelog
 
+## [1.9.0] - 2026-12-13
+
+检索质量批：`dsh_kb_search` 的排序内核换成 BM25，补齐中文查询分词、原文出处、版本感知与中英术语桥。
+**知识库内容本身没有变化**（站点 200 页 / 补充 840 篇 / 索引 1043 文件不变），输出契约也不变。
+
+### 检索质量
+
+- **中文查询分词**：此前按空白切词，中文用户不在字之间加空格，「怎么给插件加设置页」整句当一个词 ⇒
+  0 命中。现按书写系统分段：CJK 段做二元切分（怎么/么给/给插/插件/…/设置/置页），单字段落保留单字，
+  英文与 API 词仍整词；虚词表按「整词相等」过滤（设置/事件/发布这类实词不受影响），词项上限 32，
+  整段另留一个低权重弱匹配词（0.4）供命中行扫描与术语桥使用。
+- **BM25 打分**（k1=1.2、b=0.75）取代「命中行数平方累加 + 固定加分 + 教程 +2」：标题 4 / 路径 2.5 /
+  正文 1 三字段各自做词频饱和与长度归一化，IDF 用 Lucene 形态 `log(1 + (N-df+0.5)/(df+0.5))`（恒为正）。
+  文档侧词项在索引构建期一次统计（CJK 二元词 + 英文整词 + camelCase/分隔符拆出的子词），查询期只做加权
+  与二分查表，不再逐文件逐行跑正则。中文索引 523 文件构建约 0.4s，单次检索中位 <1ms。
+- **复合标识符**：`ctx.tools.register` 这类整串命中乘 1.6（压过拆开的子词 ×0.5 蹭路径权重的噪声），
+  子词只用于补充召回。
+- **API 标识符查询分类**（`classifyQuery`）：点分/下划线标识符、驼峰词（`SessionEventMap`）、单个英文词
+  判为 identifier，参考区文档 ×1.4（cookbook ×1.15）、core-guidelines/postmortem ×0.5、
+  defensive-patterns/i18n ×0.6——修正「查 `ctx.tools.register` 第一名是提示词规范、查 `SessionEventMap`
+  第一名是 todo 补充文档」这类被大段复述 API 名的规范/复盘文挤占的问题。中文自然语言查询系数恒 1，
+  排序与旧版一致。
+
+### 出处与版本感知
+
+- **原文出处**：检索结果与 `dsh_kb_read` 输出新增「原文：…」行——site 文档映射到线上文档站
+  （以 `kb/INDEX.md` 的 URL↔文件对照为准，含别名路由；查不到按路径推导），extra 文档映射到 GitHub blob
+  （`kb/meta/source.json` 的 commit；缺 commit 时回退 master 分支并在输出里显式标注）；meta 等没有线上
+  出处的文档不打印。映射在索引构建期一次建好，检索/阅读零额外读盘。
+- **版本感知排序**：`search` 新增 `hostVersion` 入参（`lib/index.js` 把探测到的宿主版本传下去），升级类
+  查询按「指南目录版本 vs 宿主版本」乘系数：查询点名的版本 2.2、与宿主相等 2.0、宿主已走过的相邻版本
+  1.6、远旧 1.3、比宿主新（快照领先）0.8；不传或传非法版本退回旧逻辑，不抛错。
+- **快照过期提示**：`kb/meta/source.json` 的 `fetchedAt` 距今超过 14 天时，版本横幅追加「快照已 N 天未
+  更新，可升级插件或跑 `refresh-kb`」；日期非法 / 文件缺失 / 未来日期都不提示。
+- 新增可测导出：`parseSnapshotDate` / `snapshotAgeDays` / `snapshotBanner`（`lib/kb-version.js`）、
+  `classifyQuery` / `tokenize` / `siteRouteUrl` / `buildUrlResolver` / `urlForRel`（`lib/kb-search.js`）。
+
+### 跨语言
+
+- **中英术语桥**：新增 `lib/kb-glossary.js`（插件开发高频词的中英对照表），查询期做低权重双向扩展——
+  中文问法能命中英文标题/路径（设置 → settings.md），英文问法能加分到中文正文；扩展词正文 ×0.35、
+  标题/路径 ×0.9，永远低于原词，单次最多 24 个扩展词项；API 标识符查询不做扩展（名字必须字面精确）。
+- 中文索引补收 `extra/` 下没有中文对照的英文原文（如 `extra/i18n/terminology.md`），此前这类文档中文
+  查询永远召不回（中文索引 519 → 523 文件）。
+
+### 可维护性
+
+- **技能统计动态化**：新增 `lib/kb-stats.js`，`skills/dsh-plugin-dev-kb.md` 里的页数 / 篇数 / 索引条目 /
+  commit / 快照日期改为 `{{KB_PAGES}}` 等 5 个占位符，注册技能时从 `kb/meta/source.json` 与
+  `search-index.json` 实测填充——`refresh-kb` 同步后不用再手改技能正文；文件缺失或 JSON 损坏降级为
+  「若干」/「未知」，技能照常注册，拼错或旧版残留的 `{{KB_*}}` 一并清成「未知」，绝不裸给模型。
+
+### 测试
+
+- **新增 `scripts/kb-eval.mjs`**：29 条标准问题回归基准（中文自然语言 / 中文短词 / 英文 / API 名 /
+  升级指南版本感知 / 跨语言 / scope 边界），逐条打印首位与 top-3；`npm run kb-eval` 单独跑，
+  `smoke` 复用同一份用例。
+- `scripts/smoke.mjs` 47 → 201 项：分词与分类单元、BM25 排序基准、原文 URL 映射（含 INDEX.md 缺失回退、
+  source.json 缺 commit 标注）、快照年龄与横幅、占位符填充与降级、hostVersion 传递与「不改写非升级查询
+  排序」、检索耗时上限等；`selfcheck` 全绿。
+
+### 兼容性
+
+- 输出契约不变：`hits` / `empty` / `topics` 三种形态、命中文件 + 行号 + 片段的结构照旧；新增字段
+  （`url`、`queryKind`、`urlNote`）都是追加，旧调用方按字段名取用不受影响。
+- 零依赖、零构建不变；不传 `hostVersion` 时升级指南退回旧排序，文档类别权重只作用于英文标识符查询，
+  中文自然语言查询的排序与旧版一致。
+- `npm run kb-eval` 是新增脚本，`selfcheck` / `smoke` / `refresh-kb` / `rebuild-index` 用法不变。
+
 ## [1.8.7] - 2026-12-13
 
 知识库内容同步批：`npm run refresh-kb` 把快照从上游 master `4b399c3`（2026-11-25）推进到

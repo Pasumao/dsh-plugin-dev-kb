@@ -24,8 +24,9 @@ whenToUse: 用户要升级 dsh / DeepSeek Harness 版本，或升级后插件不
    CLI / web 形态直接看 `dsh --version`。
 2. **目标版本**：`npm view @deepseek-ai/dsh dist-tags --json`——三个 tag 都看、**别只看 `latest`**：
    `latest` / `next` 可能相差好几个预发布版本，`alpha` 是更靠前的通道（2026-11-25 实测：
-   latest=next=0.2.2-rc.5、alpha=0.2.3-alpha.2）。tag 之间不一致时别替用户挑，以用户实报版本
-   或桌面「关于」页为准。查 `@deepseek-ai/dsh`，别查 `dsh-base`（它的 `latest` 停在
+   latest=next=0.2.2-rc.5、alpha=0.2.3-alpha.2；桌面客户端可能领先 npm `latest`，
+   以实际版本探测为准）。tag 之间不一致时别替用户挑，以用户实报版本或桌面「关于」页为准。
+   查 `@deepseek-ai/dsh`，别查 `dsh-base`（它的 `latest` 停在
    0.0.1-rc.1，是陈旧值）。
 3. 列出区间内的版本号：`npm view @deepseek-ai/dsh versions --json`（发布时间加 `time`），
    形如 `v0.2.0-rc.2 → v0.2.2-rc.5`。npm 版本与指南目录并非一一对应（如 0.2.1-rc.5

@@ -7,7 +7,7 @@ whenToUse: 用户要从零开始新建一个 dsh 插件，或问「插件骨架�
 
 帮用户从零搭一个**能通过官方闸门、能进 market / awesome 收录**的 dsh 插件骨架。
 原则：每生成一个文件都对照下方清单自检；知识库文档只读不猜，拿不准就先检索确认。
-下表带「实测」的条目在 dsh 0.2.2-rc.5 上验证过，其余以引用的知识库文档为准。
+下表带「实测」的条目在 dsh 0.2.2-rc.5 上验证过（0.3.0-rc.1 尚未逐条复验，涉及新版本行为时以实测为准），其余以引用的知识库文档为准。
 
 ## 0. 知识库位置
 
@@ -22,7 +22,7 @@ whenToUse: 用户要从零开始新建一个 dsh 插件，或问「插件骨架�
 
 | 文件 | 要点 |
 |---|---|
-| `package.json` | `"type": "module"`、`"main": "./lib/index.js"`；`files` **必须含入口文件所在目录与 `cordis.patch.yml`**；**`dsh: { bundle: { patch: "./cordis.patch.yml" } }`**（没有它的包能装但不挂载；只声明 `dsh.client` 会被 awesome CI 拒）；**兼容闸门**：声明了 `engines.dsh`（SemVer 范围字符串，不能是 `workspace:`）就只看它，没声明才看 `@deepseek-ai/dsh` / `@deepseek-ai/dsh-*` 的 `peerDependencies`——实测在预发布宿主 `0.2.2-rc.5` 上 `">=0.2.0 <0.3.0"` 通过、`"^0.2.2"` 被拒（rc 排在正式版之前），所以范围要覆盖真实支持的全部版本、下界别把预发布排除在外；**导入宿主包就必须把它声明进 `peerDependencies`**（见 `lib/index.js` 行），TS 项目同时写进 `devDependencies` 供类型检查与测试；`engines.node` 写插件代码真正需要的最低 Node（宿主自 0.2.1-rc.2 之后的版本起要求 Node ≥ 24.9，见 `{{KB_ROOT}}/extra/upgrade-guide/v0.2.1-rc.2/node-24/guide.zh.md`）；`license` / `homepage` / `repository.url` / `keywords ≥3`（含 `dsh` / `dsh-plugin` / `deepseek-harness`）；`scripts.selfcheck` 指向最小自检 |
+| `package.json` | `"type": "module"`、`"main": "./lib/index.js"`；`files` **必须含入口文件所在目录与 `cordis.patch.yml`**；**`dsh: { bundle: { patch: "./cordis.patch.yml" } }`**（没有它的包能装但不挂载；只声明 `dsh.client` 会被 awesome CI 拒）；**兼容闸门**：声明了 `engines.dsh`（SemVer 范围字符串，不能是 `workspace:`）就只看它，没声明才看 `@deepseek-ai/dsh` / `@deepseek-ai/dsh-*` 的 `peerDependencies`——实测在预发布宿主 `0.2.2-rc.5` 上 `">=0.2.0 <0.3.0"` 通过、`"^0.2.2"` 被拒（rc 排在正式版之前），所以范围要覆盖真实支持的全部版本、下界别把预发布排除在外；**导入宿主包就必须把它声明进 `peerDependencies`**（见下表 `lib/index.js` 行），TS 项目同时写进 `devDependencies` 供类型检查与测试；`engines.node` 写插件代码真正需要的最低 Node（宿主自 0.2.1-rc.2 之后的版本起要求 Node ≥ 24.9，见 `{{KB_ROOT}}/extra/upgrade-guide/v0.2.1-rc.2/node-24/guide.zh.md`）；`license` / `homepage` / `repository.url` / `keywords ≥3`（含 `dsh` / `dsh-plugin` / `deepseek-harness`）；`scripts.selfcheck` 指向最小自检 |
 | `cordis.patch.yml` | bundle 的挂载层：`- insert: [{ id: <包名>, name: <包名> }]`；行上可带 `config:` 传配置（后应用的层按行**整体替换** `config`，不做深合并） |
 | `lib/index.js` | `export const name`、`export const inject = ['tools', …]`、`export function apply(ctx, config)`；`ctx.tools.register()` / `ctx.skills.register()` 返回的就是 effect disposer，可直接交给 `ctx.effect(() => …, '说明')`。工具两种写法都受官方支持（`{{KB_ROOT}}/site/reference/cookbook/adding-a-tool.md`）：① `import { defineTool } from '@deepseek-ai/dsh-tools'` + `ctx.tools.register(defineTool({ name, description, parameters, output, async execute(args, exec) }))`，入参由宿主校验；② 零依赖的原始 JSON Schema definition（`parameters` 为标准 JSON Schema，`output: { schema, render }`）——**宿主不校验入参**（实测：类型错误、非法 JSON 都原样进入 `execute`），必须自行兜底 |
 | Config（可选） | 导出 Schemastery schema：`export const Config = Schema.object({ … })`，默认值写在 schema 里（`{{KB_ROOT}}/site/develop/basic/config.md`）；不要导出普通对象——不满足 Cordis 要求的 Standard Schema 接口 |

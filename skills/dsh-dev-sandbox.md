@@ -8,8 +8,8 @@ whenToUse: 开发/调试 dsh 插件需要启动、重启、验证插件加载，
 核心原则：**开发中的插件永远装在独立沙箱 profile 里，不进主力 profile**。
 插件写崩 → 只有沙箱起不来，主力 dsh 照常运行，agent 还活着就能自己看日志、改代码、重启沙箱、再验证——闭环不需要用户参与。
 
-下文命令里的 `dsh` 指 `npx -y "@deepseek-ai/dsh@<ver>"` 或桌面自带的 `dsh` 命令；`<ver>` 用主力实际版本
-（如 `0.2.2-rc.5`，见 `dsh-upgrade-assistant` 技能的版本探测）。带「实测」的条目在 dsh 0.2.2-rc.5 上验证过。
+下文命令里的 `dsh` 指 `npx -y "@deepseek-ai/dsh@<ver>"` 或桌面自带的 `dsh` 命令；`<ver>` 用主力的实际版本
+（`dsh --version`，或按 `dsh-upgrade-assistant` 技能的版本探测）。带「实测」的条目在 dsh 0.2.2-rc.5 上验证过（0.3.0-rc.1 尚未逐条复验，涉及新版本行为时以实测为准）。
 
 ## 1. 隔离：独立 DSH_HOME + 自定 profile 名
 
@@ -29,7 +29,7 @@ whenToUse: 开发/调试 dsh 插件需要启动、重启、验证插件加载，
 ```powershell
 # 可选：要 Web UI 的沙箱，一步从随附模板复制一份完整组合（dsh-base + dsh-web-app，与桌面 profile 同构）。
 # 注意：目标 profile 已存在时会被整目录替换（含已装插件与 cordis.patch.yml）。
-dsh --profile <沙箱名> --from-default-profile web --dump-config   # 随附模板：acp / headless / sdk / sdk-minimal / web
+dsh --profile <沙箱名> --from-default-profile web --dump-config   # 随附模板：acp / headless / sdk / sdk-minimal / sdk-preset / web
 
 # 装入开发中的插件（首次使用会自动初始化 profile，以 @deepseek-ai/dsh-base 打底，并自动加进 dsh.profile.bundles）
 dsh plugin --profile <沙箱名> add file:/绝对路径/插件目录
@@ -104,7 +104,7 @@ dsh --profile <沙箱名> --port 0 --no-open
 | `profile "desktop" is managed exclusively by the Electron application` | `desktop` profile 只能由桌面客户端管理；沙箱别叫 desktop，也别用 CLI 动它 |
 | 启动告警 `tool "…" is already registered` / `1 entry did not activate` | 同一插件挂了两次（bundles 里一次 + patch 里另一个 id 的 insert）；删掉多余的 insert |
 | `already-installed` | HMR profile 里对已安装的包重复 `add`；先 `remove` 再 `add` |
-| `[WARN] Issues with peer dependencies found` | 声明了 profile 里没装的 peer（`dsh plugin --profile X peers check` 看明细）。导入宿主包必须声明 peer；不导入的包别声明 |
+| `[WARN] Issues with peer dependencies found` | 声明了 profile 里没装的 peer（`dsh plugin --profile X why <包名>` 看明细）。导入宿主包必须声明 peer；不导入的包别声明 |
 | 从 `link:` 目录 import 宿主包报 `ERR_MODULE_NOT_FOUND` | 该包没声明进 `peerDependencies`——未声明的宿主包只对装进 profile 的副本可解析 |
 | 本机 Node 低于目标版本要求 | 目标版本 `engines.node` 抬高（0.2.2-rc.5 `>=24.9.0`，0.2.3-alpha.2 起 `^24.22.3 || >=26.13.1`）；npx / npm 方式受影响，先 `node --version` 再升级 Node |
 | `failed to parse overlay … cordis.patch.yml` | profile 的 patch 必须是**单个**顶层 YAML 数组（`[]` 后不能再接第二个文档）；BOM / UTF-16 同样会炸，只用编辑工具或 UTF-8 无 BOM 写 |

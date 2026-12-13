@@ -50,8 +50,8 @@
 - 模型与上下文：`llm-streaming.md`、`token-meter.md`、`system-prompt.md`、`compaction.md`（上下文压缩）
 - 执行与工具：`tools.md`、`shell.md`（Bash）、`subprocess.md`、`terminal.md`（PTY）、`jobs.md`（后台任务）、`filesystem.md`、`lsp.md`、`ptc-runtime.md`（原 code-runtime，dsh 0.2.0 更名）、`web.md`、`skills.md`、`workflow.md`、`subagent.md`
 - 策略与交互：`approval.md`（审批）、`permission-presets.md`、`sandbox.md`、`plan.md`（计划模式）、`user-questions.md`、`commands.md`、`goal.md`、`schedule.md`
-- 平台与接入：`web-server.md`（HTTP 服务器）、`web-client.md`（Web 客户端注入）、`slots.md`（UI 插槽系统）、`typert.md`、`client-modules.md`、`client-resources.md`、`storage.md`、`workspace.md`、`settings.md`、`credentials.md`、`sidebar-right.md`、`account.md`（DeepSeek 账号/凭据，中文版在 `extra/subsystems/account.zh.md`）
-- 以上均在 `site/reference/subsystems/` 下（如 `site/reference/subsystems/session.md`）
+- 平台与接入：`web-server.md`（HTTP 服务器）、`web-client.md`（Web 客户端注入）、`slots.md`（UI 插槽系统）、`typert.md`、`client-modules.md`、`client-resources.md`、`storage.md`、`workspace.md`、`settings.md`、`credentials.md`、`sidebar-right.md`、`extra/subsystems/account.zh.md`（DeepSeek 账号/凭据，未发布到站点，英文原文 `extra/subsystems/account.md`）
+- 除标注 `extra/` 的文档外，以上均在 `site/reference/subsystems/` 下（如 `site/reference/subsystems/session.md`）
 
 ## 12. 架构与核心概念
 - 核心：`site/reference/index.md`（架构总览：组合、核心包、循环、seam、扩展点）、`site/reference/cordis-primer.md`（Cordis 入门）
@@ -85,5 +85,5 @@
 
 ## 检索技巧
 - 全量索引：`meta/search-index.json`（1043 个文件的 path/url/title/字符数）
-- 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 385KB，最大）、`site/reference/config-catalog.md`（约 295KB）、`extra/subsystems/forge.zh.md`（约 160KB）、`extra/module-graph.md`（约 145KB）、`site/reference/tool-catalog.md`（约 115KB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 170KB 以上
+- 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 413KiB，最大）、`site/reference/config-catalog.md`（约 355KiB）、`extra/subsystems/forge.zh.md`（约 191KiB）、`extra/module-graph.md`（约 164KiB）、`site/reference/tool-catalog.md`（约 127KiB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 180KiB 以上
 - 常用检索关键词：`ctx.effect`、`ctx.on`、`ctx.tools.register`、`inject`、`Service Definition`、`cordis.yml`、`SessionEventMap`

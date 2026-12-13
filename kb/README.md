@@ -1,6 +1,6 @@
 # DeepSeek Harness 文档知识库
 
-本地镜像的 DeepSeek Harness 官方文档知识库，用于辅助 Harness **插件开发**。内容抓取自官方文档站点
+本地镜像的 DeepSeek Harness 官方文档知识库，用于辅助 Harness **插件开发**。内容对应官方文档站点
 <https://deepseek-harness.github.io/deepseek-harness/>，并以**仓库内原始 Markdown**（`deepseek-ai/deepseek-harness` 的 `docs/` 目录）重建，比抓取渲染后的 HTML 保真度更高、链接与代码块完整。
 
 ## 目录结构
@@ -8,7 +8,7 @@
 ```
 kb/
 ├── README.md         本文件：总览与使用指南
-├── INDEX.md          全部页面的 站点 URL ↔ 本地文件 对照索引（自动生成）
+├── INDEX.md          全部站点页面的 站点 URL ↔ 本地文件 对照索引（自动生成）
 ├── site/             线上站点的完整镜像（中英双语，链接已按站点路由重写）
 │   ├── index.md            中文首页（/deepseek-harness/）
 │   ├── guide/              入门：quickstart / providers / deepseek-chat-import / python-sdk /
@@ -24,7 +24,7 @@ kb/
 │   ├── defensive-patterns/  评审强制执行的防御规则（按制品分页，入口 README.zh.md）
 │   ├── core-guidelines/    编码准则：通用 / 前端 / 后端 / 数据交换（规则带稳定编号）
 │   ├── testing.md / development.md / rescope.md …
-│   ├── module-graph.md     模块依赖全景图（约 145KB）
+│   ├── module-graph.md     模块依赖全景图（约 162KB）
 │   ├── cookbook/           adding-a-vendored-package 等仓库内 cookbook
 │   ├── upgrade-guide/      各版本升级指南（0.1.7-rc.2 / 0.2.0-rc.2 …）
 │   ├── persistence-changes/ 持久化格式变更记录（releases/、historical-formats/）
