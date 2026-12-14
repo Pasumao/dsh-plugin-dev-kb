@@ -35,7 +35,7 @@ kb/
     ├── topics.md           主题导航：任务场景 → 要读的文件
     ├── search-index.json   全量检索索引（path / url / title / 字符数）
     ├── source.json         来源信息：仓库 commit、抓取时间、统计
-    └── site-pages.txt      线上站点页面清单（由投影结果生成，200 页）
+    └── site-pages.txt      线上站点页面清单（由投影结果生成，206 页）
 ```
 
 ## 插件开发学习路径（从 `site/` 开始）
@@ -88,6 +88,6 @@ node scripts/rebuild-index.mjs
 
 ## 统计
 
-- 站点页面：200 个 Markdown，16 张图片
-- 补充文档：840 个 Markdown（`extra/`）
-- 来源 commit：`bb6cdc38265d7e445b9ae6e18ff025cc918a9b87`（master，2026-12-13 同步）
+- 站点页面：206 个 Markdown，24 张图片
+- 补充文档：842 个 Markdown（`extra/`）
+- 来源 commit：`5cbf6b8d614020bb10f4c1343b0f26c61a40767f`（master，2026-12-14 同步）

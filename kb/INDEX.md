@@ -1,6 +1,6 @@
 # DeepSeek Harness 文档索引
 
-> 由 `scripts/rebuild-index.mjs` 自动生成。共 200 个站点页面（中英双语），另有 840 个补充文档在 `extra/`。
+> 由 `scripts/rebuild-index.mjs` 自动生成。共 206 个站点页面（中英双语），另有 842 个补充文档在 `extra/`。
 
 ## 中文站点（根路径）
 
@@ -14,6 +14,8 @@
 
 | 页面 | 站点 URL | 本地文件 |
 | --- | --- | --- |
+| 自动电脑操作 MCP | [https://deepseek-harness.github.io/deepseek-harness/guide/computer-use-mcp](https://deepseek-harness.github.io/deepseek-harness/guide/computer-use-mcp) | `site/guide/computer-use-mcp.md` |
+| 自动电脑操作 | [https://deepseek-harness.github.io/deepseek-harness/guide/computer-use](https://deepseek-harness.github.io/deepseek-harness/guide/computer-use) | `site/guide/computer-use.md` |
 | 导入 DeepSeek 对话 | [https://deepseek-harness.github.io/deepseek-harness/guide/deepseek-chat-import](https://deepseek-harness.github.io/deepseek-harness/guide/deepseek-chat-import) | `site/guide/deepseek-chat-import.md` |
 | 卸载 DSH 桌面端 | [https://deepseek-harness.github.io/deepseek-harness/guide/desktop-uninstall-cleanup](https://deepseek-harness.github.io/deepseek-harness/guide/desktop-uninstall-cleanup) | `site/guide/desktop-uninstall-cleanup.md` |
 | 通过 GitHub Webhook 创建评审会话 | [https://deepseek-harness.github.io/deepseek-harness/guide/github-review](https://deepseek-harness.github.io/deepseek-harness/guide/github-review) | `site/guide/github-review.md` |
@@ -79,6 +81,7 @@
 | 客户端资源 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/client-resources](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/client-resources) | `site/reference/subsystems/client-resources.md` |
 | 用户命令 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/commands](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/commands) | `site/reference/subsystems/commands.md` |
 | 压缩（compaction） | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/compaction](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/compaction) | `site/reference/subsystems/compaction.md` |
+| 计算机操作 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/computer-use](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/computer-use) | `site/reference/subsystems/computer-use.md` |
 | Conversation 组装 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/conversation](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/conversation) | `site/reference/subsystems/conversation.md` |
 | 核心 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/core](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/core) | `site/reference/subsystems/core.md` |
 | 用户凭据 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/credentials](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/credentials) | `site/reference/subsystems/credentials.md` |
@@ -154,6 +157,8 @@
 | Configure persistent plugins from a prompt | [https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/dynamic-cordis](https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/dynamic-cordis) | `site/en/develop/practice/dynamic-cordis.md` |
 | Three-role capability design | [https://deepseek-harness.github.io/deepseek-harness/en/develop/practice](https://deepseek-harness.github.io/deepseek-harness/en/develop/practice) | `site/en/develop/practice/index.md` |
 | LLM adapters | [https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/llm-adapter](https://deepseek-harness.github.io/deepseek-harness/en/develop/practice/llm-adapter) | `site/en/develop/practice/llm-adapter.md` |
+| Computer use MCP | [https://deepseek-harness.github.io/deepseek-harness/en/guide/computer-use-mcp](https://deepseek-harness.github.io/deepseek-harness/en/guide/computer-use-mcp) | `site/en/guide/computer-use-mcp.md` |
+| Computer use | [https://deepseek-harness.github.io/deepseek-harness/en/guide/computer-use](https://deepseek-harness.github.io/deepseek-harness/en/guide/computer-use) | `site/en/guide/computer-use.md` |
 | Import DeepSeek chats | [https://deepseek-harness.github.io/deepseek-harness/en/guide/deepseek-chat-import](https://deepseek-harness.github.io/deepseek-harness/en/guide/deepseek-chat-import) | `site/en/guide/deepseek-chat-import.md` |
 | Uninstall DSH Desktop | [https://deepseek-harness.github.io/deepseek-harness/en/guide/desktop-uninstall-cleanup](https://deepseek-harness.github.io/deepseek-harness/en/guide/desktop-uninstall-cleanup) | `site/en/guide/desktop-uninstall-cleanup.md` |
 | Create review Sessions from GitHub webhooks | [https://deepseek-harness.github.io/deepseek-harness/en/guide/github-review](https://deepseek-harness.github.io/deepseek-harness/en/guide/github-review) | `site/en/guide/github-review.md` |
@@ -191,6 +196,7 @@
 | Client Resources | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/client-resources](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/client-resources) | `site/en/reference/subsystems/client-resources.md` |
 | Human Commands | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/commands](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/commands) | `site/en/reference/subsystems/commands.md` |
 | Compaction | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/compaction](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/compaction) | `site/en/reference/subsystems/compaction.md` |
+| Computer use | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/computer-use](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/computer-use) | `site/en/reference/subsystems/computer-use.md` |
 | Conversation assembly | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/conversation](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/conversation) | `site/en/reference/subsystems/conversation.md` |
 | Core | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/core](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/core) | `site/en/reference/subsystems/core.md` |
 | User Credentials | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/credentials](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/credentials) | `site/en/reference/subsystems/credentials.md` |
@@ -238,5 +244,5 @@
 
 ---
 
-*站点页面：200（中文 100，英文 100）*
+*站点页面：206（中文 103，英文 103）*
 

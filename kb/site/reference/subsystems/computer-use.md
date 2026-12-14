@@ -1,55 +1,57 @@
-# Computer use
+---
+editSource: "docs/subsystems/computer-use.zh.md"
+rawMarkdownPath: "reference/subsystems/computer-use.md"
+outline: [2,3]
+---
 
-English | [中文](computer-use.zh.md)
+# 计算机操作
 
-Computer use lets a model observe and operate the local desktop through a configured provider. The shared DSH capability is called **computer use**; **Cua Driver** names the upstream implementation.
+计算机操作让模型通过配置的提供方观察并操作本地桌面。DSH 的共享能力称为 **computer use（计算机操作）**；**Cua Driver** 是上游实现的名称。
 
-[Computer Use](../../packages/experimental/cua-bundle/README.md) is an optional experimental bundle for macOS and Windows.
+[Computer Use](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/README.zh.md) 支持 macOS 和 Windows。在“插件”的“内置插件配置”中开启。
 
-Both native providers use the [shared CUA library](../../packages/experimental/cua/README.md#use-this-package) to check configured and saved application grants. When a decision is needed, the library asks the user through User Questions.
+两个原生提供方都通过[共享 CUA 库](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/README.zh.md#use-this-package)检查配置中指定或已保存的应用授权。需要用户决定时，共享库通过 User Questions 询问用户。
 
-The CUA provider owns `ctx.cuaAccess` for system-permission status, explicit system requests, application revocation, live Session application streaming, and per-Session application icon lookup. Its [permission page](../../packages/experimental/cua/README.md) projects permission controls, and the Session panel displays its live application activity; app/window operations enforce the provider's consent policy before dispatch.
+CUA provider 通过 `ctx.cuaAccess` 提供系统权限状态、用户主动申请、应用授权撤销、会话活跃应用流式推送与按会话查询应用图标。[权限页面](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/README.zh.md)投影权限控件，会话面板展示实时应用活动；app/window 操作在分派前执行 provider 的授权检查。
 
-Host plugins observe CUA operations through the [`cua/*` events](#cua-events). `cua/operation-submit` carries a `CuaOperationSubmitEvent` for each native request of an operation: `sessionId` and `method` name the Session and the operation; `target` names the application that consent admitted and, when the arguments name one, the provider-issued window; `useSystemInput` reports the input route of the operations that accept it; its `finished` Promise resolves when the native request settles, whether it succeeded, failed or was cancelled, and carries the window that a successful `activate` or `show` reports. `cua/operation-prepare` carries a `CuaOperationPrepareEvent` for each request that passed the native helper's checks, while the event has a listener: the operation, the window it names, and its pointer, key or text input. The helper waits for the listeners only before pointer input; the text of `typeText` and `paste` reaches every listener and can contain secrets.
+Host 插件通过 [`cua/*` 事件](#cua-events)观察 CUA 的操作。`cua/operation-submit` 为每次操作的原生请求携带一个 `CuaOperationSubmitEvent`：`sessionId` 和 `method` 标识会话和操作；`target` 标识授权放行的应用，参数指定窗口时还包含提供方签发的窗口；`useSystemInput` 报告支持该选项的操作所用的输入方式；`finished` 在原生请求结束时兑现，无论成功、失败还是取消，并带出成功的 `activate` 或 `show` 报告的窗口。该事件有监听器时，`cua/operation-prepare` 为每个通过原生 helper 检查的请求携带 `CuaOperationPrepareEvent`：操作、它指定的窗口，以及它的指针、按键或文本输入。helper 只在发送指针输入之前等待监听器；`typeText` 和 `paste` 的文本会交给每个监听器，其中可能包含机密。
 
-| Permission type | Meaning |
+| 权限类型 | 含义 |
 |---|---|
-| `CuaApplicationId`, `CuaApplicationGrant` | A platform-provided application identity and its displayed saved decision. |
-| `CuaSystemPermission` | Accessibility or Screen Recording, selected by the human. |
-| `CuaPermissionProcess`, `CuaSystemPermissionState` | Native access observations tagged `darwin` or `windows`, with the helper’s name and path when available. macOS includes permission checks, numeric helper and parent PIDs, and responsible-application metadata when available (falling back to the helper’s own bundle); Windows includes desktop lock, capture availability and elevation status, and omits the helper PID. |
-| `CuaApplicationState` | Saved grants, refused applications, and whether persistence is available. Session-only grants remain internal to the provider. System observations and application icons are queried separately so the page can display each result as it arrives. |
-| `CuaSessionApp`, `CuaSessionAppStatus` | One live application operated by a Session or its subagents through window or `launchApp` operations (`appId`, `appName`, `lastUsedAt`, `status`). `status` is `running` while an operating Session whose handle has not closed acted on it within 60 seconds and is currently running, `done` while an active handle exists otherwise, and `inactive` once no active handle remains. |
+| `CuaApplicationId`、`CuaApplicationGrant` | 平台提供的应用身份，以及显示给用户的已保存决定。 |
+| `CuaSystemPermission` | 用户选择申请的辅助功能或屏幕录制权限。 |
+| `CuaPermissionProcess`、`CuaSystemPermissionState` | 以 `darwin` 或 `windows` 标记的原生访问状态，包含可获取的 helper 名称和路径。macOS 包含权限检查、helper 和父进程的数字 PID，以及责任应用信息（系统无法识别时使用 helper 自身的应用包）；Windows 包含桌面锁定、截图可用性和提权状态，省略 helper 的 PID。 |
+| `CuaApplicationState` | 持久授权、拒绝记录，以及能否持久保存。会话授权只保留在 provider 内部。系统权限和应用图标分别查询，页面在各项结果返回后分别显示。 |
+| `CuaSessionApp`、`CuaSessionAppStatus` | 会话或其子智能体通过窗口操作或 `launchApp` 访问的一个活跃应用（`appId`、`appName`、`lastUsedAt`、`status`）。当存在句柄尚未关闭且最近 60 秒内操作过该应用的会话当前处于运行中时 `status` 为 `running`；仍持有有效句柄但不满足运行中条件时为 `done`；不再持有有效句柄时为 `inactive`。 |
 
-The [shared object API](../../packages/experimental/cua/README.md) uses `connectCua` to select an application, then `app.getWindows()` and `app.getWindow(windowId)` to select a window for screenshots and pointer input. Accessibility operations use element IDs from the latest tree for that application handle. Providers declare keyboard scopes and application-level accessibility in `getCapabilities()`.
+调用[共享对象 API](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/README.zh.md) 时，通过 `connectCua` 连接，选择应用后用 `app.getWindows()` 和 `app.getWindow(windowId)` 选择要截图或进行鼠标操作的窗口。辅助功能操作使用该应用句柄最近一次读取的树中的元素 ID。提供方通过 `getCapabilities()` 声明键盘输入支持的范围，以及是否支持应用级辅助功能。
 
-## Serve Computer Use to another harness
+## 向其他 harness 提供 Computer Use
 
-[Computer use MCP server](../../packages/experimental/cua-mcp/README.md) is a shipped optional bundle that composes the standalone `cua-mcp` profile; a profile manifest that selects it alone is the whole setup. `dsh --profile cua-mcp` serves `cua_get_api_reference`, `cua_run_code`, and `cua_reset` to one MCP client such as Codex or Claude Code; each connection owns one Agent whose programs retain application and window objects, and consent is granted unattended or forwarded to the client as an elicitation. The profile runs no model turn and records no root tool calls in its Session.
+[Computer Use MCP 服务器](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua-mcp/README.zh.md)独立组成随附的 `cua-mcp` profile，启动器首次使用时按模板初始化它。`dsh --profile cua-mcp` 向一个 MCP 客户端（如 Codex 或 Claude Code）提供 `cua_get_api_reference`、`cua_run_code` 和 `cua_reset`；每个连接拥有一个 Agent，其程序保留应用与窗口对象，授权可无人值守放行或作为 elicitation 转发给客户端。该 profile 不运行模型回合，其 Session 中不记录根工具调用。
 
-## Choose a provider
+## 选择提供方
 
-Mount [`dsh-computer-use`](../../packages/computer-use/computer-use/README.md) and one provider in the same composition. The Computer Use bundle selects the native provider for the host platform. Custom compositions can also mount a provider directly.
+在同一组合中挂载 [`dsh-computer-use`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/computer-use/README.zh.md) 和一个提供方。Web 组合会按宿主平台选择原生提供方。自定义组合也可以直接挂载提供方。
 
-| Provider | Runtime |
+| 提供方 | 运行时 |
 |---|---|
-| [macOS CUA](../../packages/experimental/cua-macos/README.md) | Swift helper using macOS Accessibility |
-| [Windows CUA](../../packages/experimental/cua-windows/README.md) | .NET helper using Windows UI Automation |
-| [Cua Driver MCP](../../packages/experimental/computer-use-cua-driver-mcp/README.md) | An already installed `cua-driver` executable connected through MCP |
-| [Cua Driver native](../../packages/experimental/computer-use-cua-driver-native/README.md) | The platform-native runtime installed with the npm dependency |
+| [macOS CUA](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua-macos/README.zh.md) | 使用 macOS 辅助功能的 Swift helper |
+| [Windows CUA](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua-windows/README.zh.md) | 使用 Windows UI Automation 的 .NET helper |
+| [Cua Driver MCP](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/experimental/computer-use-cua-driver-mcp/README.zh.md) | 通过 MCP 连接已安装的 `cua-driver` 可执行文件 |
+| [Cua Driver 原生](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/experimental/computer-use-cua-driver-native/README.zh.md) | 随 npm 依赖安装的平台原生运行时 |
 
-The two Cua Driver providers are public experimental npm packages. Mount one explicitly to expose its upstream tool catalog. The shared service registers only a name and rejects any second provider, including another instance with the same name. It has no common desktop-operation methods or model-controlled selector.
+两个 Cua Driver 提供方都是公开发布到 npm 的实验性包。显式挂载其中一个即可使用它的上游工具目录。共享服务只注册名称，并拒绝任何第二个提供方，包括使用相同名称的另一个实例。服务不包含通用桌面操作方法或模型控制的选择器。
 
-## Lifetime and desktop sharing
+## 生命周期和桌面共享
 
-A provider retains its registration while it shuts down its tools and owned resources. Startup failure releases the attempted registration. The MCP provider keeps its registration during reconnects.
+提供方在关闭工具和自有资源期间保留注册。启动失败会释放此次尝试的注册。MCP 提供方在重连期间保留注册。
 
-One registered provider does not reserve a desktop for a Session. Callers coordinate complete observe, act, and verify workflows across Sessions and separate DSH processes. A cancelled call cannot undo input that the desktop already received.
+一个已注册的提供方不会为某个 Session 预留桌面。调用方负责协调跨 Session 和独立 DSH 进程的完整观察、操作和验证流程。取消调用无法撤销桌面已收到的输入。
 
-## Results and platform requirements
+## 结果和平台要求
 
-Tools use the normal execution pipeline and Session log. Image-capable model routes with an attachment store receive durable screenshots; unsupported image routes receive the existing MCP image diagnostic. Provider READMEs own installation, permission, and platform limitations.
-
-The [decision record](../../.agents/notes/implemented/architecture/2026-09-12-computer-use-provider-registration.md) explains the registration-only service and the two Cua Driver integrations.
+工具使用常规执行流程和 Session 日志。支持图像的模型路由在挂载附件存储时接收持久化截图；不支持图像的路由接收现有 MCP 图像诊断。提供方 README 负责说明安装、权限和平台限制。
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
@@ -76,7 +78,7 @@ Owns one optional provider registration in the shared computer-use service.
 register(name: ComputerUseProviderName): () => Promise<void>
 ```
 
-Source: [`packages/computer-use/computer-use/src/index.ts`](../../packages/computer-use/computer-use/src/index.ts)
+Source: [`packages/computer-use/computer-use/src/index.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/computer-use/src/index.ts)
 
 <a id="ctxcuaaccess--cuaaccess"></a>
 
@@ -158,12 +160,10 @@ Browser controls for provider-owned native permission and application decisions.
 @Remote revoke(id: CuaApplicationId): Promise<void>
 
 /**
- * Load the icon of one application a Session (or a subagent that operated it and rolled up into it) holds a
- * decision for. The saved decision names the native lookup target, so a caller cannot name a path.
- * @param sessionId - Session whose decision, or rolled-up subagent operators' decisions, names the application.
+ * Load the icon of an application in this Session's panel. Without a live row, use the Session's saved decision.
+ * @param sessionId - Session whose application icon to read.
  * @param id - Application whose icon to load.
- * @returns native PNG data URL; null without a decision, when it recorded no target, or when the target no
- *   longer exists.
+ * @returns Native PNG data URL, or null when the application has no target or the target has no icon.
  */
 @Remote async sessionAppIcon(sessionId: SessionId, id: CuaApplicationId): Promise<string | null>
 
@@ -186,9 +186,9 @@ Browser controls for provider-owned native permission and application decisions.
 @Remote async retryApproval(id: CuaApplicationId): Promise<void>
 ```
 
-Types: [SessionId](core.md)
+Types: [SessionId](./core.md)
 
-Source: [`packages/experimental/cua/src/access.ts`](../../packages/experimental/cua/src/access.ts)
+Source: [`packages/computer-use/cua/src/access.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/src/access.ts)
 
 <a id="ctxcuacompanionlauncher--cuacompanionlauncher"></a>
 
@@ -207,7 +207,7 @@ Starts the bundled capture companion as a child of the application holding the S
 startCompanion(kind: 'app-cast', socket: string, signal: AbortSignal): Promise<void>
 ```
 
-Source: [`packages/experimental/cua/src/types.ts`](../../packages/experimental/cua/src/types.ts)
+Source: [`packages/computer-use/cua/src/types.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/src/types.ts)
 
 <a id="ctxcuaprograms--cuaprograms"></a>
 
@@ -247,9 +247,9 @@ releaseInputs(agent: Agent): Promise<void>
 screenshotRequestTarget(image: ImageAttachmentRef): ImageRequestTarget | undefined
 ```
 
-Types: [Agent](core.md) · [ImageAttachmentRef](attachment.md) · [ImageRequestTarget](attachment.md)
+Types: [Agent](./core.md) · [ImageAttachmentRef](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/attachment.zh.md) · [ImageRequestTarget](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/attachment.zh.md)
 
-Source: [`packages/experimental/cua/src/tool-registration.ts`](../../packages/experimental/cua/src/tool-registration.ts)
+Source: [`packages/computer-use/cua/src/tool-registration.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/src/tool-registration.ts)
 
 <a id="cua-events"></a>
 
@@ -276,7 +276,7 @@ The native helper has made every check that refuses a submitted operation before
 'cua/operation-prepare'(event: CuaOperationPrepareEvent): Promise<void> | void
 ```
 
-Source: [`packages/experimental/cua/src/types.ts`](../../packages/experimental/cua/src/types.ts)
+Source: [`packages/computer-use/cua/src/types.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/src/types.ts)
 
 <a id="cuaoperation-submit--emit"></a>
 
@@ -295,5 +295,5 @@ An Agent's CUA operation is submitted to the native client, inside or outside a 
 'cua/operation-submit'(event: CuaOperationSubmitEvent): void
 ```
 
-Source: [`packages/experimental/cua/src/types.ts`](../../packages/experimental/cua/src/types.ts)
+Source: [`packages/computer-use/cua/src/types.ts`](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/src/types.ts)
 <!-- END GENERATED cordis-surface -->

@@ -34,6 +34,8 @@ en/develop/framework/service.md
 en/develop/practice/dynamic-cordis.md
 en/develop/practice/index.md
 en/develop/practice/llm-adapter.md
+en/guide/computer-use-mcp.md
+en/guide/computer-use.md
 en/guide/deepseek-chat-import.md
 en/guide/desktop-uninstall-cleanup.md
 en/guide/github-review.md
@@ -72,6 +74,7 @@ en/reference/subsystems/client-modules.md
 en/reference/subsystems/client-resources.md
 en/reference/subsystems/commands.md
 en/reference/subsystems/compaction.md
+en/reference/subsystems/computer-use.md
 en/reference/subsystems/conversation.md
 en/reference/subsystems/core.md
 en/reference/subsystems/credentials.md
@@ -116,6 +119,8 @@ en/reference/subsystems/workflow.md
 en/reference/subsystems/workspace.md
 en/reference/tool-catalog.md
 en/reference/tool-execution-pipeline.md
+guide/computer-use-mcp.md
+guide/computer-use.md
 guide/deepseek-chat-import.md
 guide/desktop-uninstall-cleanup.md
 guide/github-review.md
@@ -154,6 +159,7 @@ reference/subsystems/client-modules.md
 reference/subsystems/client-resources.md
 reference/subsystems/commands.md
 reference/subsystems/compaction.md
+reference/subsystems/computer-use.md
 reference/subsystems/conversation.md
 reference/subsystems/core.md
 reference/subsystems/credentials.md

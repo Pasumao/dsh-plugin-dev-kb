@@ -14,7 +14,7 @@ Base class for services that expose a named API on `ctx`.
 
 Subclasses call `super(ctx, name)` from their constructor. The service is registered immediately and is automatically removed with the owning fiber.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L12)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### service.name
 
@@ -25,7 +25,7 @@ public name!: string
 
 The service name this instance is registered under.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L33)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ## Static members
 
@@ -38,7 +38,7 @@ static readonly init: unique symbol
 
 Symbol key of an instance method run after construction (class plugins).
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L14)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.check
 
@@ -49,7 +49,7 @@ static readonly check: unique symbol
 
 Symbol key of the availability predicate passed to `ctx.provide()`.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L16)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.invoke
 
@@ -60,7 +60,7 @@ static readonly invoke: unique symbol
 
 Symbol key of the call body making a service callable (e.g. `ctx.logger()`).
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L18)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.metadata
 
@@ -71,7 +71,7 @@ static readonly metadata: unique symbol
 
 Symbol key of the phantom intercept-metadata type parameter.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L20)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.extend
 
@@ -82,7 +82,7 @@ static readonly extend: unique symbol
 
 Symbol key of the helper deriving an extended service instance.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L22)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.tracker
 
@@ -93,7 +93,7 @@ static readonly tracker: unique symbol
 
 Symbol key of the tracker metadata used for context tracing.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L24)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.mergeIntercept
 
@@ -104,7 +104,7 @@ static readonly mergeIntercept: unique symbol
 
 Symbol key of the intercept-metadata merge hook below.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L26)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)
 
 ### Service.resolveIntercept
 
@@ -115,4 +115,4 @@ static readonly resolveIntercept: unique symbol
 
 Symbol key of the intercept-metadata resolution helper below.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts#L28)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/service.ts)

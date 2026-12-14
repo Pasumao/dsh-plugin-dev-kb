@@ -3,19 +3,19 @@
   "path": "kb/extra/AGENTS.md",
   "url": "",
   "title": "AGENTS.md — The documentation standard",
-  "chars": 11577
+  "chars": 11453
  },
  {
   "path": "kb/extra/cli-help.md",
   "url": "",
   "title": "dsh CLI help",
-  "chars": 8005
+  "chars": 8606
  },
  {
   "path": "kb/extra/cli-help.zh.md",
   "url": "",
   "title": "dsh 命令行帮助",
-  "chars": 7819
+  "chars": 8413
  },
  {
   "path": "kb/extra/cookbook/adding-a-plugin-preview.md",
@@ -33,25 +33,25 @@
   "path": "kb/extra/cookbook/adding-a-remote-api.md",
   "url": "",
   "title": "Cookbook: adding a Remote API",
-  "chars": 10539
+  "chars": 10165
  },
  {
   "path": "kb/extra/cookbook/adding-a-remote-api.zh.md",
   "url": "",
   "title": "实操手册：新增一个 Remote API",
-  "chars": 7715
+  "chars": 7439
  },
  {
   "path": "kb/extra/cookbook/adding-a-session-format-version.md",
   "url": "",
   "title": "Cookbook: adding a Session log format version",
-  "chars": 21226
+  "chars": 21135
  },
  {
   "path": "kb/extra/cookbook/adding-a-session-format-version.zh.md",
   "url": "",
   "title": "实操手册：添加 Session 日志格式版本",
-  "chars": 10135
+  "chars": 10054
  },
  {
   "path": "kb/extra/cookbook/adding-a-vendored-package.md",
@@ -81,25 +81,25 @@
   "path": "kb/extra/cookbook/responding-to-pr-review-on-a-stack.md",
   "url": "",
   "title": "Responding to review across a stacked PR chain",
-  "chars": 4161
+  "chars": 4066
  },
  {
   "path": "kb/extra/cookbook/responding-to-pr-review-on-a-stack.zh.md",
   "url": "",
   "title": "在堆叠 PR 链中回应评审意见",
-  "chars": 2119
+  "chars": 2029
  },
  {
   "path": "kb/extra/cookbook/reviewing-persistence-type-changes.md",
   "url": "",
   "title": "Cookbook: reviewing persistence-type changes",
-  "chars": 8983
+  "chars": 8957
  },
  {
   "path": "kb/extra/cookbook/reviewing-persistence-type-changes.zh.md",
   "url": "",
   "title": "实操手册：审阅持久化类型变更",
-  "chars": 4459
+  "chars": 4439
  },
  {
   "path": "kb/extra/cookbook/reviewing-ui-design.md",
@@ -153,25 +153,25 @@
   "path": "kb/extra/core-guidelines/general.md",
   "url": "",
   "title": "G: General",
-  "chars": 22225
+  "chars": 23033
  },
  {
   "path": "kb/extra/core-guidelines/general.zh.md",
   "url": "",
   "title": "G：通用",
-  "chars": 11909
+  "chars": 12319
  },
  {
   "path": "kb/extra/core-guidelines/prompt.md",
   "url": "",
   "title": "P: Prompt",
-  "chars": 3017
+  "chars": 2861
  },
  {
   "path": "kb/extra/core-guidelines/prompt.zh.md",
   "url": "",
   "title": "P：提示词",
-  "chars": 1911
+  "chars": 1791
  },
  {
   "path": "kb/extra/core-guidelines/README.md",
@@ -201,49 +201,49 @@
   "path": "kb/extra/defensive-patterns/client-components.md",
   "url": "",
   "title": "Client component rules",
-  "chars": 36382
+  "chars": 36448
  },
  {
   "path": "kb/extra/defensive-patterns/client-components.zh.md",
   "url": "",
   "title": "客户端组件规则",
-  "chars": 20398
+  "chars": 20415
  },
  {
   "path": "kb/extra/defensive-patterns/conversation-and-session.md",
   "url": "",
   "title": "Conversation and Session rules",
-  "chars": 23022
+  "chars": 23063
  },
  {
   "path": "kb/extra/defensive-patterns/conversation-and-session.zh.md",
   "url": "",
   "title": "会话与 Session 规则",
-  "chars": 13659
+  "chars": 13674
  },
  {
   "path": "kb/extra/defensive-patterns/general.md",
   "url": "",
   "title": "Defensive patterns",
-  "chars": 20861
+  "chars": 20737
  },
  {
   "path": "kb/extra/defensive-patterns/general.zh.md",
   "url": "",
   "title": "防御性模式",
-  "chars": 11430
+  "chars": 11337
  },
  {
   "path": "kb/extra/defensive-patterns/package-surface.md",
   "url": "",
   "title": "Package surface rules",
-  "chars": 18632
+  "chars": 18492
  },
  {
   "path": "kb/extra/defensive-patterns/package-surface.zh.md",
   "url": "",
   "title": "包面规则",
-  "chars": 11225
+  "chars": 11114
  },
  {
   "path": "kb/extra/defensive-patterns/README.md",
@@ -261,37 +261,25 @@
   "path": "kb/extra/defensive-patterns/remote-and-api.md",
   "url": "",
   "title": "Remote and API rules",
-  "chars": 11595
+  "chars": 11553
  },
  {
   "path": "kb/extra/defensive-patterns/remote-and-api.zh.md",
   "url": "",
   "title": "远程与 API 规则",
-  "chars": 6288
+  "chars": 6246
  },
  {
   "path": "kb/extra/development.md",
   "url": "",
   "title": "Development guide",
-  "chars": 32112
+  "chars": 31801
  },
  {
   "path": "kb/extra/development.zh.md",
   "url": "",
   "title": "开发指南",
-  "chars": 18521
- },
- {
-  "path": "kb/extra/event-producer-consumer.md",
-  "url": "",
-  "title": "Event Producer And Consumer Matrix",
-  "chars": 40074
- },
- {
-  "path": "kb/extra/event-producer-consumer.zh.md",
-  "url": "",
-  "title": "事件生产方与消费方矩阵",
-  "chars": 39878
+  "chars": 18226
  },
  {
   "path": "kb/extra/glossary.md",
@@ -304,18 +292,6 @@
   "url": "",
   "title": "术语表",
   "chars": 3528
- },
- {
-  "path": "kb/extra/graph-atlas.md",
-  "url": "",
-  "title": "Documentation Graph Index",
-  "chars": 1442
- },
- {
-  "path": "kb/extra/graph-atlas.zh.md",
-  "url": "",
-  "title": "文档图索引",
-  "chars": 1121
  },
  {
   "path": "kb/extra/i18n/README.md",
@@ -358,18 +334,6 @@
   "url": "",
   "title": "翻译规则",
   "chars": 4406
- },
- {
-  "path": "kb/extra/module-graph.md",
-  "url": "",
-  "title": "Shared-instance dependency graph",
-  "chars": 165251
- },
- {
-  "path": "kb/extra/module-graph.zh.md",
-  "url": "",
-  "title": "共享实例依赖关系图",
-  "chars": 165048
  },
  {
   "path": "kb/extra/persistence-changes/2026-09-11-initial.md",
@@ -435,13 +399,13 @@
   "path": "kb/extra/persistence-changes/2026-09-16-session-format-v4.md",
   "url": "",
   "title": "2026-09-16-session-format-v4",
-  "chars": 10012
+  "chars": 10161
  },
  {
   "path": "kb/extra/persistence-changes/2026-09-16-session-format-v4.zh.md",
   "url": "",
   "title": "2026-09-16-session-format-v4",
-  "chars": 6050
+  "chars": 6147
  },
  {
   "path": "kb/extra/persistence-changes/2026-09-18-schedule-optional-title.md",
@@ -855,13 +819,13 @@
   "path": "kb/extra/persistence-changes/historical-formats/README.md",
   "url": "",
   "title": "Session persistence formats",
-  "chars": 5421
+  "chars": 5446
  },
  {
   "path": "kb/extra/persistence-changes/historical-formats/README.zh.md",
   "url": "",
   "title": "Session 持久化格式",
-  "chars": 2774
+  "chars": 2784
  },
  {
   "path": "kb/extra/persistence-changes/historical-formats/v0.md",
@@ -915,13 +879,13 @@
   "path": "kb/extra/persistence-changes/README.md",
   "url": "",
   "title": "Persistence-type change records",
-  "chars": 12107
+  "chars": 11854
  },
  {
   "path": "kb/extra/persistence-changes/README.zh.md",
   "url": "",
   "title": "持久化类型变更记录",
-  "chars": 4980
+  "chars": 4777
  },
  {
   "path": "kb/extra/persistence-changes/releases/dsh-v0.0.1-rc.1.md",
@@ -1323,13 +1287,13 @@
   "path": "kb/extra/session-format-status.md",
   "url": "",
   "title": "Session format version and release status",
-  "chars": 5464
+  "chars": 5445
  },
  {
   "path": "kb/extra/session-format-status.zh.md",
   "url": "",
   "title": "Session 格式版本与发布状态",
-  "chars": 2629
+  "chars": 2599
  },
  {
   "path": "kb/extra/subsystems/account.md",
@@ -1347,49 +1311,49 @@
   "path": "kb/extra/subsystems/agent-team.md",
   "url": "",
   "title": "Agent Teams",
-  "chars": 9714
+  "chars": 9664
  },
  {
   "path": "kb/extra/subsystems/agent-team.zh.md",
   "url": "",
   "title": "Agent Teams",
-  "chars": 7813
+  "chars": 7774
  },
  {
   "path": "kb/extra/subsystems/attachment.md",
   "url": "",
   "title": "Durable Attachments",
-  "chars": 20436
+  "chars": 20403
  },
  {
   "path": "kb/extra/subsystems/attachment.zh.md",
   "url": "",
   "title": "持久附件",
-  "chars": 17685
+  "chars": 17649
  },
  {
   "path": "kb/extra/subsystems/boot.md",
   "url": "",
   "title": "Profile management",
-  "chars": 48584
+  "chars": 48916
  },
  {
   "path": "kb/extra/subsystems/boot.zh.md",
   "url": "",
   "title": "Profile 管理",
-  "chars": 46042
+  "chars": 46374
  },
  {
   "path": "kb/extra/subsystems/browser-use.md",
   "url": "",
   "title": "Browser use",
-  "chars": 5385
+  "chars": 5202
  },
  {
   "path": "kb/extra/subsystems/browser-use.zh.md",
   "url": "",
   "title": "浏览器操作",
-  "chars": 3294
+  "chars": 3161
  },
  {
   "path": "kb/extra/subsystems/claude-code-mods.md",
@@ -1402,18 +1366,6 @@
   "url": "",
   "title": "Claude Code 模组：兼容性",
   "chars": 11738
- },
- {
-  "path": "kb/extra/subsystems/computer-use.md",
-  "url": "",
-  "title": "Computer use",
-  "chars": 19028
- },
- {
-  "path": "kb/extra/subsystems/computer-use.zh.md",
-  "url": "",
-  "title": "计算机操作",
-  "chars": 15924
  },
  {
   "path": "kb/extra/subsystems/deliverables.md",
@@ -1491,37 +1443,37 @@
   "path": "kb/extra/subsystems/liveshare.md",
   "url": "",
   "title": "LiveShare",
-  "chars": 21593
+  "chars": 21493
  },
  {
   "path": "kb/extra/subsystems/liveshare.zh.md",
   "url": "",
   "title": "LiveShare",
-  "chars": 12424
+  "chars": 12320
  },
  {
   "path": "kb/extra/subsystems/mcp.md",
   "url": "",
   "title": "MCP",
-  "chars": 20129
+  "chars": 20278
  },
  {
   "path": "kb/extra/subsystems/mcp.zh.md",
   "url": "",
   "title": "MCP",
-  "chars": 15580
+  "chars": 15653
  },
  {
   "path": "kb/extra/subsystems/office-kit.md",
   "url": "",
   "title": "Office Kit",
-  "chars": 13440
+  "chars": 13307
  },
  {
   "path": "kb/extra/subsystems/office-kit.zh.md",
   "url": "",
   "title": "Office Kit",
-  "chars": 10298
+  "chars": 10191
  },
  {
   "path": "kb/extra/subsystems/otel.md",
@@ -1551,13 +1503,13 @@
   "path": "kb/extra/subsystems/read-aloud.md",
   "url": "",
   "title": "Read-aloud",
-  "chars": 10336
+  "chars": 10098
  },
  {
   "path": "kb/extra/subsystems/read-aloud.zh.md",
   "url": "",
   "title": "朗读",
-  "chars": 7895
+  "chars": 7746
  },
  {
   "path": "kb/extra/subsystems/shared-texture.md",
@@ -1575,13 +1527,13 @@
   "path": "kb/extra/subsystems/ssh.md",
   "url": "",
   "title": "SSH",
-  "chars": 8842
+  "chars": 8686
  },
  {
   "path": "kb/extra/subsystems/ssh.zh.md",
   "url": "",
   "title": "SSH",
-  "chars": 6957
+  "chars": 6857
  },
  {
   "path": "kb/extra/subsystems/todo.md",
@@ -1611,13 +1563,13 @@
   "path": "kb/extra/subsystems/voice-input.md",
   "url": "",
   "title": "Voice input",
-  "chars": 10823
+  "chars": 10607
  },
  {
   "path": "kb/extra/subsystems/voice-input.zh.md",
   "url": "",
   "title": "语音输入",
-  "chars": 8189
+  "chars": 8050
  },
  {
   "path": "kb/extra/subsystems/webhook.md",
@@ -1659,13 +1611,13 @@
   "path": "kb/extra/testing.md",
   "url": "",
   "title": "Testing policy",
-  "chars": 10965
+  "chars": 10786
  },
  {
   "path": "kb/extra/testing.zh.md",
   "url": "",
   "title": "测试策略",
-  "chars": 6304
+  "chars": 6124
  },
  {
   "path": "kb/extra/ui-design-review-cases.md",
@@ -4131,13 +4083,13 @@
   "path": "kb/extra/upgrade-guide/v0.2.3-alpha.2/client-packages-dynamic-plugins/guide.md",
   "url": "",
   "title": "Three Client packages become `immediately` dynamic plugin packages",
-  "chars": 3974
+  "chars": 3971
  },
  {
   "path": "kb/extra/upgrade-guide/v0.2.3-alpha.2/client-packages-dynamic-plugins/guide.zh.md",
   "url": "",
   "title": "三个 Client 包改为 `immediately` 动态插件包",
-  "chars": 2517
+  "chars": 2511
  },
  {
   "path": "kb/extra/upgrade-guide/v0.2.3-alpha.2/conversation-focus-kinds/guide.md",
@@ -4419,13 +4371,13 @@
   "path": "kb/extra/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.md",
   "url": "",
   "title": "Tool executors become root tool registries",
-  "chars": 4561
+  "chars": 4558
  },
  {
   "path": "kb/extra/upgrade-guide/v0.2.3-alpha.2/tool-registry-roots/guide.zh.md",
   "url": "",
   "title": "工具执行器改为根注册表",
-  "chars": 3424
+  "chars": 3418
  },
  {
   "path": "kb/extra/upgrade-guide/v0.2.3-alpha.2/voice-input-cloud-default/guide.md",
@@ -5028,6 +4980,66 @@
   "chars": 2026
  },
  {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.md",
+  "url": "",
+  "title": "Computer use is a built-in plugin setting",
+  "chars": 1414
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.zh.md",
+  "url": "",
+  "title": "自动电脑操作移入内置插件配置",
+  "chars": 702
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/agent-testing-register/guide.md",
+  "url": "",
+  "title": "Register test Agents with the Agent loop testkit",
+  "chars": 1685
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/agent-testing-register/guide.zh.md",
+  "url": "",
+  "title": "使用 Agent 循环测试工具包注册测试 Agent",
+  "chars": 1128
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/cua-native-cleanup/guide.md",
+  "url": "",
+  "title": "Remove old CUA build output when `make clean` stops",
+  "chars": 1657
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/cua-native-cleanup/guide.zh.md",
+  "url": "",
+  "title": "`make clean` 中止时如何清理旧版 CUA 构建产物",
+  "chars": 965
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/pi-ai-1-10-model-catalog/guide.md",
+  "url": "",
+  "title": "pi-ai 1.10.0 model catalog changes",
+  "chars": 3140
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/pi-ai-1-10-model-catalog/guide.zh.md",
+  "url": "",
+  "title": "pi-ai 1.10.0 模型目录变更",
+  "chars": 2306
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/pi-image-dimensions/guide.md",
+  "url": "",
+  "title": "Default image dimensions for pi-ai requests",
+  "chars": 940
+ },
+ {
+  "path": "kb/extra/upgrade-guide/v0.3.0-rc.2/pi-image-dimensions/guide.zh.md",
+  "url": "",
+  "title": "pi-ai 请求图片的默认尺寸上限",
+  "chars": 460
+ },
+ {
   "path": "kb/extra/web-styling.md",
   "url": "",
   "title": "Web UI style reference",
@@ -5049,13 +5061,13 @@
   "path": "kb/meta/topics.md",
   "url": "",
   "title": "主题导航（Topics）",
-  "chars": 6341
+  "chars": 6389
  },
  {
   "path": "kb/README.md",
   "url": "",
   "title": "DeepSeek Harness 文档知识库",
-  "chars": 4796
+  "chars": 4797
  },
  {
   "path": "kb/site/develop/basic/config.md",
@@ -5274,6 +5286,18 @@
   "chars": 6871
  },
  {
+  "path": "kb/site/en/guide/computer-use-mcp.md",
+  "url": "https://deepseek-harness.github.io/deepseek-harness/en/guide/computer-use-mcp",
+  "title": "Computer use MCP",
+  "chars": 6294
+ },
+ {
+  "path": "kb/site/en/guide/computer-use.md",
+  "url": "https://deepseek-harness.github.io/deepseek-harness/en/guide/computer-use",
+  "title": "Computer use",
+  "chars": 8617
+ },
+ {
   "path": "kb/site/en/guide/deepseek-chat-import.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/guide/deepseek-chat-import",
   "title": "Import DeepSeek chats",
@@ -5307,13 +5331,13 @@
   "path": "kb/site/en/guide/plugin-market.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/guide/plugin-market",
   "title": "Plugin indexes",
-  "chars": 11330
+  "chars": 11156
  },
  {
   "path": "kb/site/en/guide/providers.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/guide/providers",
   "title": "Configure models",
-  "chars": 26213
+  "chars": 26485
  },
  {
   "path": "kb/site/en/guide/public-deployments.md",
@@ -5331,7 +5355,7 @@
   "path": "kb/site/en/guide/quickstart.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/guide/quickstart",
   "title": "Use the Web UI",
-  "chars": 1722
+  "chars": 1762
  },
  {
   "path": "kb/site/en/guide/schedule.md",
@@ -5361,25 +5385,25 @@
   "path": "kb/site/en/reference/api-gateway.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/api-gateway",
   "title": "API Gateway",
-  "chars": 21995
+  "chars": 21963
  },
  {
   "path": "kb/site/en/reference/capability-seams.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/capability-seams",
   "title": "Capability Seams And Core Services",
-  "chars": 114473
+  "chars": 114475
  },
  {
   "path": "kb/site/en/reference/config-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/config-catalog",
   "title": "Plugin Config Catalog",
-  "chars": 355893
+  "chars": 355051
  },
  {
   "path": "kb/site/en/reference/cookbook/adding-a-package.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cookbook/adding-a-package",
   "title": "Cookbook: adding a workspace package",
-  "chars": 19035
+  "chars": 19077
  },
  {
   "path": "kb/site/en/reference/cookbook/adding-a-settings-card.md",
@@ -5391,7 +5415,7 @@
   "path": "kb/site/en/reference/cookbook/adding-a-tool.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cookbook/adding-a-tool",
   "title": "Tool authoring reference",
-  "chars": 15379
+  "chars": 15115
  },
  {
   "path": "kb/site/en/reference/cookbook/adding-an-llm-adapter.md",
@@ -5403,7 +5427,7 @@
   "path": "kb/site/en/reference/cookbook/contributing-system-messages.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cookbook/contributing-system-messages",
   "title": "Cookbook: contributing system messages",
-  "chars": 10489
+  "chars": 10239
  },
  {
   "path": "kb/site/en/reference/cookbook/extension-cookbook.md",
@@ -5415,37 +5439,37 @@
   "path": "kb/site/en/reference/cordis-api/context.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cordis-api/context",
   "title": "Context",
-  "chars": 14073
+  "chars": 13990
  },
  {
   "path": "kb/site/en/reference/cordis-api/events.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cordis-api/events",
   "title": "Events",
-  "chars": 8434
+  "chars": 8395
  },
  {
   "path": "kb/site/en/reference/cordis-api/fiber.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cordis-api/fiber",
   "title": "Fiber",
-  "chars": 15971
+  "chars": 15843
  },
  {
   "path": "kb/site/en/reference/cordis-api/inherited.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cordis-api/inherited",
   "title": "Inherited Cordis API",
-  "chars": 6682
+  "chars": 6599
  },
  {
   "path": "kb/site/en/reference/cordis-api/registry.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cordis-api/registry",
   "title": "Registry",
-  "chars": 5574
+  "chars": 5556
  },
  {
   "path": "kb/site/en/reference/cordis-api/service.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/cordis-api/service",
   "title": "Service",
-  "chars": 3605
+  "chars": 3565
  },
  {
   "path": "kb/site/en/reference/cordis-primer.md",
@@ -5463,13 +5487,13 @@
   "path": "kb/site/en/reference/index.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference",
   "title": "DeepSeek Harness Architecture",
-  "chars": 20753
+  "chars": 20236
  },
  {
   "path": "kb/site/en/reference/persistence-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/persistence-catalog",
   "title": "Session Persistence Event Catalog",
-  "chars": 414395
+  "chars": 411260
  },
  {
   "path": "kb/site/en/reference/subsystems/approval.md",
@@ -5487,7 +5511,7 @@
   "path": "kb/site/en/reference/subsystems/client-resources.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/client-resources",
   "title": "Client Resources",
-  "chars": 8605
+  "chars": 8406
  },
  {
   "path": "kb/site/en/reference/subsystems/commands.md",
@@ -5499,19 +5523,25 @@
   "path": "kb/site/en/reference/subsystems/compaction.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/compaction",
   "title": "Compaction",
-  "chars": 21005
+  "chars": 20968
+ },
+ {
+  "path": "kb/site/en/reference/subsystems/computer-use.md",
+  "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/computer-use",
+  "title": "Computer use",
+  "chars": 19771
  },
  {
   "path": "kb/site/en/reference/subsystems/conversation.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/conversation",
   "title": "Conversation assembly",
-  "chars": 26716
+  "chars": 26506
  },
  {
   "path": "kb/site/en/reference/subsystems/core.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/core",
   "title": "Core",
-  "chars": 61829
+  "chars": 59770
  },
  {
   "path": "kb/site/en/reference/subsystems/credentials.md",
@@ -5535,13 +5565,13 @@
   "path": "kb/site/en/reference/subsystems/index.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems",
   "title": "Subsystems",
-  "chars": 14459
+  "chars": 14385
  },
  {
   "path": "kb/site/en/reference/subsystems/jobs.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/jobs",
   "title": "Background Job Runtime",
-  "chars": 30354
+  "chars": 30164
  },
  {
   "path": "kb/site/en/reference/subsystems/llm-streaming.md",
@@ -5565,7 +5595,7 @@
   "path": "kb/site/en/reference/subsystems/persistence.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/persistence",
   "title": "Session Persistence",
-  "chars": 30540
+  "chars": 30310
  },
  {
   "path": "kb/site/en/reference/subsystems/plan.md",
@@ -5577,7 +5607,7 @@
   "path": "kb/site/en/reference/subsystems/ptc-runtime.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/ptc-runtime",
   "title": "PTC runtime",
-  "chars": 21599
+  "chars": 21478
  },
  {
   "path": "kb/site/en/reference/subsystems/sandbox.md",
@@ -5601,7 +5631,7 @@
   "path": "kb/site/en/reference/subsystems/session-projection.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-projection",
   "title": "Session Projections",
-  "chars": 29775
+  "chars": 29192
  },
  {
   "path": "kb/site/en/reference/subsystems/session-query.md",
@@ -5631,7 +5661,7 @@
   "path": "kb/site/en/reference/subsystems/session.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session",
   "title": "Sessions",
-  "chars": 105910
+  "chars": 105364
  },
  {
   "path": "kb/site/en/reference/subsystems/settings.md",
@@ -5643,13 +5673,13 @@
   "path": "kb/site/en/reference/subsystems/shell.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/shell",
   "title": "Shell Executor",
-  "chars": 19793
+  "chars": 19723
  },
  {
   "path": "kb/site/en/reference/subsystems/sidebar-right.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/sidebar-right",
   "title": "Right Sidebar",
-  "chars": 34287
+  "chars": 33905
  },
  {
   "path": "kb/site/en/reference/subsystems/skills.md",
@@ -5661,25 +5691,25 @@
   "path": "kb/site/en/reference/subsystems/slots.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/slots",
   "title": "Web Client Slots",
-  "chars": 28233
+  "chars": 28015
  },
  {
   "path": "kb/site/en/reference/subsystems/spill.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/spill",
   "title": "Spill Storage",
-  "chars": 7826
+  "chars": 7782
  },
  {
   "path": "kb/site/en/reference/subsystems/storage.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/storage",
   "title": "Storage",
-  "chars": 23133
+  "chars": 23099
  },
  {
   "path": "kb/site/en/reference/subsystems/subagent.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/subagent",
   "title": "Subagents",
-  "chars": 40865
+  "chars": 40861
  },
  {
   "path": "kb/site/en/reference/subsystems/subprocess.md",
@@ -5697,7 +5727,7 @@
   "path": "kb/site/en/reference/subsystems/terminal.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/terminal",
   "title": "Persistent PTY Sessions",
-  "chars": 8852
+  "chars": 8828
  },
  {
   "path": "kb/site/en/reference/subsystems/token-meter.md",
@@ -5709,13 +5739,13 @@
   "path": "kb/site/en/reference/subsystems/tools.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/tools",
   "title": "Tools",
-  "chars": 73647
+  "chars": 73406
  },
  {
   "path": "kb/site/en/reference/subsystems/typert.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/typert",
   "title": "Typert remote calls",
-  "chars": 35161
+  "chars": 34832
  },
  {
   "path": "kb/site/en/reference/subsystems/user-questions.md",
@@ -5739,19 +5769,19 @@
   "path": "kb/site/en/reference/subsystems/web.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web",
   "title": "Web Access",
-  "chars": 19143
+  "chars": 19103
  },
  {
   "path": "kb/site/en/reference/subsystems/workflow.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/workflow",
   "title": "Workflow",
-  "chars": 17075
+  "chars": 17043
  },
  {
   "path": "kb/site/en/reference/subsystems/workspace.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/workspace",
   "title": "Workspaces",
-  "chars": 50809
+  "chars": 50600
  },
  {
   "path": "kb/site/en/reference/tool-catalog.md",
@@ -5764,6 +5794,18 @@
   "url": "https://deepseek-harness.github.io/deepseek-harness/en/reference/tool-execution-pipeline",
   "title": "Tool Execution Pipeline",
   "chars": 4713
+ },
+ {
+  "path": "kb/site/guide/computer-use-mcp.md",
+  "url": "https://deepseek-harness.github.io/deepseek-harness/guide/computer-use-mcp",
+  "title": "自动电脑操作 MCP",
+  "chars": 4207
+ },
+ {
+  "path": "kb/site/guide/computer-use.md",
+  "url": "https://deepseek-harness.github.io/deepseek-harness/guide/computer-use",
+  "title": "自动电脑操作",
+  "chars": 4772
  },
  {
   "path": "kb/site/guide/deepseek-chat-import.md",
@@ -5799,13 +5841,13 @@
   "path": "kb/site/guide/plugin-market.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market",
   "title": "插件索引",
-  "chars": 6590
+  "chars": 6437
  },
  {
   "path": "kb/site/guide/providers.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/guide/providers",
   "title": "配置模型",
-  "chars": 13308
+  "chars": 13448
  },
  {
   "path": "kb/site/guide/public-deployments.md",
@@ -5823,7 +5865,7 @@
   "path": "kb/site/guide/quickstart.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/guide/quickstart",
   "title": "使用 Web UI",
-  "chars": 1061
+  "chars": 1093
  },
  {
   "path": "kb/site/guide/schedule.md",
@@ -5853,25 +5895,25 @@
   "path": "kb/site/reference/api-gateway.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/api-gateway",
   "title": "API Gateway",
-  "chars": 12301
+  "chars": 12269
  },
  {
   "path": "kb/site/reference/capability-seams.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/capability-seams",
   "title": "能力 Seams 与核心服务",
-  "chars": 101745
+  "chars": 101747
  },
  {
   "path": "kb/site/reference/config-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/config-catalog",
   "title": "插件配置目录",
-  "chars": 354653
+  "chars": 353811
  },
  {
   "path": "kb/site/reference/cookbook/adding-a-package.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cookbook/adding-a-package",
   "title": "实操手册：添加 workspace 包",
-  "chars": 11043
+  "chars": 11152
  },
  {
   "path": "kb/site/reference/cookbook/adding-a-settings-card.md",
@@ -5883,7 +5925,7 @@
   "path": "kb/site/reference/cookbook/adding-a-tool.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cookbook/adding-a-tool",
   "title": "工具编写参考",
-  "chars": 8971
+  "chars": 8756
  },
  {
   "path": "kb/site/reference/cookbook/adding-an-llm-adapter.md",
@@ -5895,7 +5937,7 @@
   "path": "kb/site/reference/cookbook/contributing-system-messages.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cookbook/contributing-system-messages",
   "title": "实践指南：贡献系统消息",
-  "chars": 5596
+  "chars": 5385
  },
  {
   "path": "kb/site/reference/cookbook/extension-cookbook.md",
@@ -5907,37 +5949,37 @@
   "path": "kb/site/reference/cordis-api/context.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cordis-api/context",
   "title": "上下文",
-  "chars": 11462
+  "chars": 11379
  },
  {
   "path": "kb/site/reference/cordis-api/events.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cordis-api/events",
   "title": "事件",
-  "chars": 7221
+  "chars": 7182
  },
  {
   "path": "kb/site/reference/cordis-api/fiber.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cordis-api/fiber",
   "title": "Fiber",
-  "chars": 13602
+  "chars": 13474
  },
  {
   "path": "kb/site/reference/cordis-api/inherited.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cordis-api/inherited",
   "title": "Inherited Cordis API",
-  "chars": 6679
+  "chars": 6596
  },
  {
   "path": "kb/site/reference/cordis-api/registry.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cordis-api/registry",
   "title": "注册表",
-  "chars": 5139
+  "chars": 5121
  },
  {
   "path": "kb/site/reference/cordis-api/service.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/cordis-api/service",
   "title": "Service",
-  "chars": 3096
+  "chars": 3056
  },
  {
   "path": "kb/site/reference/cordis-primer.md",
@@ -5955,13 +5997,13 @@
   "path": "kb/site/reference/index.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference",
   "title": "DeepSeek Harness 架构",
-  "chars": 13029
+  "chars": 12572
  },
  {
   "path": "kb/site/reference/persistence-catalog.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/persistence-catalog",
   "title": "会话持久化事件目录",
-  "chars": 397288
+  "chars": 394153
  },
  {
   "path": "kb/site/reference/subsystems/approval.md",
@@ -5979,7 +6021,7 @@
   "path": "kb/site/reference/subsystems/client-resources.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/client-resources",
   "title": "客户端资源",
-  "chars": 5489
+  "chars": 5323
  },
  {
   "path": "kb/site/reference/subsystems/commands.md",
@@ -5991,19 +6033,25 @@
   "path": "kb/site/reference/subsystems/compaction.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/compaction",
   "title": "压缩（compaction）",
-  "chars": 17011
+  "chars": 16974
+ },
+ {
+  "path": "kb/site/reference/subsystems/computer-use.md",
+  "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/computer-use",
+  "title": "计算机操作",
+  "chars": 16692
  },
  {
   "path": "kb/site/reference/subsystems/conversation.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/conversation",
   "title": "Conversation 组装",
-  "chars": 17202
+  "chars": 17019
  },
  {
   "path": "kb/site/reference/subsystems/core.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/core",
   "title": "核心",
-  "chars": 55148
+  "chars": 53331
  },
  {
   "path": "kb/site/reference/subsystems/credentials.md",
@@ -6027,13 +6075,13 @@
   "path": "kb/site/reference/subsystems/index.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems",
   "title": "子系统",
-  "chars": 9850
+  "chars": 9773
  },
  {
   "path": "kb/site/reference/subsystems/jobs.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/jobs",
   "title": "后台任务运行时",
-  "chars": 27301
+  "chars": 27137
  },
  {
   "path": "kb/site/reference/subsystems/llm-streaming.md",
@@ -6057,7 +6105,7 @@
   "path": "kb/site/reference/subsystems/persistence.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/persistence",
   "title": "会话持久化",
-  "chars": 24551
+  "chars": 24342
  },
  {
   "path": "kb/site/reference/subsystems/plan.md",
@@ -6069,7 +6117,7 @@
   "path": "kb/site/reference/subsystems/ptc-runtime.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/ptc-runtime",
   "title": "PTC 运行时",
-  "chars": 18264
+  "chars": 18149
  },
  {
   "path": "kb/site/reference/subsystems/sandbox.md",
@@ -6093,7 +6141,7 @@
   "path": "kb/site/reference/subsystems/session-projection.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-projection",
   "title": "会话投影",
-  "chars": 26262
+  "chars": 25800
  },
  {
   "path": "kb/site/reference/subsystems/session-query.md",
@@ -6123,7 +6171,7 @@
   "path": "kb/site/reference/subsystems/session.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session",
   "title": "会话",
-  "chars": 93960
+  "chars": 93453
  },
  {
   "path": "kb/site/reference/subsystems/settings.md",
@@ -6135,13 +6183,13 @@
   "path": "kb/site/reference/subsystems/shell.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/shell",
   "title": "Shell 执行器",
-  "chars": 17009
+  "chars": 16939
  },
  {
   "path": "kb/site/reference/subsystems/sidebar-right.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/sidebar-right",
   "title": "右侧 Sidebar",
-  "chars": 20881
+  "chars": 20540
  },
  {
   "path": "kb/site/reference/subsystems/skills.md",
@@ -6153,25 +6201,25 @@
   "path": "kb/site/reference/subsystems/slots.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/slots",
   "title": "Web Client Slots",
-  "chars": 18944
+  "chars": 18798
  },
  {
   "path": "kb/site/reference/subsystems/spill.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/spill",
   "title": "spill 存储",
-  "chars": 6483
+  "chars": 6439
  },
  {
   "path": "kb/site/reference/subsystems/storage.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/storage",
   "title": "存储",
-  "chars": 16607
+  "chars": 16573
  },
  {
   "path": "kb/site/reference/subsystems/subagent.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/subagent",
   "title": "子代理",
-  "chars": 36435
+  "chars": 36423
  },
  {
   "path": "kb/site/reference/subsystems/subprocess.md",
@@ -6189,7 +6237,7 @@
   "path": "kb/site/reference/subsystems/terminal.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/terminal",
   "title": "持久 PTY 会话",
-  "chars": 7857
+  "chars": 7813
  },
  {
   "path": "kb/site/reference/subsystems/token-meter.md",
@@ -6201,13 +6249,13 @@
   "path": "kb/site/reference/subsystems/tools.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/tools",
   "title": "工具",
-  "chars": 63303
+  "chars": 63041
  },
  {
   "path": "kb/site/reference/subsystems/typert.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/typert",
   "title": "Typert 远程调用",
-  "chars": 32207
+  "chars": 31890
  },
  {
   "path": "kb/site/reference/subsystems/user-questions.md",
@@ -6231,19 +6279,19 @@
   "path": "kb/site/reference/subsystems/web.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web",
   "title": "Web 访问",
-  "chars": 15499
+  "chars": 15459
  },
  {
   "path": "kb/site/reference/subsystems/workflow.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/workflow",
   "title": "工作流",
-  "chars": 13959
+  "chars": 13939
  },
  {
   "path": "kb/site/reference/subsystems/workspace.md",
   "url": "https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/workspace",
   "title": "工作区",
-  "chars": 45823
+  "chars": 45633
  },
  {
   "path": "kb/site/reference/tool-catalog.md",

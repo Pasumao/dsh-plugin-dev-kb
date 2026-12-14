@@ -35,7 +35,7 @@ Shorthand for `ctx.plugin({ inject, apply: callback })`: the callback is unloade
 
 **Returns** the fiber; awaiting it settles once loading finished.
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts#L176)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts)
 
 ### ctx.plugin(plugin, ...args)
 
@@ -58,7 +58,7 @@ Load a plugin in the current context.
 
 **Returns** the fiber; awaiting it settles once loading finished (rejecting on config or startup errors).
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts#L185)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts)
 
 ## Plugin
 
@@ -123,7 +123,7 @@ namespace Plugin {
 }
 ```
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts#L92)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts)
 
 ## Inject
 
@@ -154,4 +154,4 @@ namespace Inject {
 }
 ```
 
-[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts#L19)
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/registry.ts)
