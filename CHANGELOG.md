@@ -1,5 +1,41 @@
 # Changelog
 
+## [1.9.1] - 2026-12-21
+
+知识库内容同步批：`npm run refresh-kb` 把 `kb/` 刷新至上游 master @ `9e7a095`（2026-12-17，含 dsh 0.3.0-rc.4 发布同步）。
+**插件代码零改动**，只换知识库内容与统计口径；selfcheck / smoke 201 项 / kb-eval 29 条全绿。
+
+### 内容变化（`bb6cdc3` → `9e7a095`）
+
+- **站点镜像 200 → 204 页**（图片 16 → 24 张）：新增 computer-use（自动电脑操作 CUA）三篇——
+  `guide/computer-use`、`guide/computer-use-mcp`、`reference/subsystems/computer-use`（中英各一），
+  随附安装 / 启用 / 应用审批 / macOS 权限四组截图（中英各 4 张）；
+  移除 `reference/subsystems/workflow`（中英，上游已删该子系统页）。
+- **补充文档 840 → 864 篇**：新增 34 篇升级指南——`upgrade-guide/v0.3.0-rc.1`（cua-bundle-retired）、
+  `v0.3.0-rc.2`（11 项：agent-testing-register、chat-session-stats、chat-tools、computer-use-skill、
+  cua-default-enabled、cua-native-cleanup、pi-ai-1-10-model-catalog、pi-image-dimensions、
+  session-fork-origin-removed、session-fork-stored-cut、session-persistence-fork-continuation）、
+  `v0.3.0-rc.3`（5 项：exec-host-allowed-hosts、exec-host-policy-rename、exec-host-workspaces、
+  session-history-events、workflow-ralph-removal）；
+  移除上游已删的 10 篇：`module-graph`、`graph-atlas`、`event-producer-consumer`（中英各一）、
+  `subsystems/computer-use`（已升级为站点正式页）、`upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime`。
+- **索引 1043 → 1071 文件**（中文索引 523 → 537，构建约 0.5s）。
+
+### 配套更正（清死链与过期数字）
+
+- `kb/meta/topics.md`：删掉指向已移除文档的引用（`event-producer-consumer`、`module-graph`、`graph-atlas`、
+  `subsystems/workflow`），子系统速查补 `computer-use`，使用指南段补两篇 CUA 指南，
+  大文件清单按实测更正（persistence-catalog 399KiB、config-catalog 345KiB、forge.zh 188KiB、tool-catalog 118KiB）。
+- `skills/dsh-plugin-dev-kb.md`：目录树去掉 `module-graph`，guide 清单补 CUA 两篇，大文件清单同上更正。
+- README / README.en / package.json：页数、篇数、索引数更正为 204 / 864 / 1071；
+  补充文档类目里的「模块图」随上游删除改为「UI 规范」。
+
+### 对本机的意义
+
+已装机宿主为 dsh `0.3.0-rc.3`，本批新增的 `upgrade-guide/v0.3.0-rc.3/` 五篇正是该版本的变更清单
+（exec-host 允许主机 / 策略改名 / 工作区、会话历史事件、workflow-ralph 移除），
+`dsh-upgrade-assistant` 与版本感知横幅会优先命中。上游 master 已同步到 0.3.0-rc.4，但尚未附升级指南。
+
 ## [1.9.0] - 2026-12-13
 
 检索质量批：`dsh_kb_search` 的排序内核换成 BM25，补齐中文查询分词、原文出处、版本感知与中英术语桥。

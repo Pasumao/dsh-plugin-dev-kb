@@ -17,7 +17,7 @@ whenToUse: 开发 dsh 插件、查询 dsh 能力与 API、写 Tool、配置 cord
 ```
 kb/
 ├── site/            线上站点完整镜像（中英双语 {{KB_PAGES}} 页，优先读这里）
-│   ├── guide/       入门：quickstart / providers / deepseek-chat-import / python-sdk / plugin-market / github-review / schedule / mcp-memory / network-proxy / public-deployments / desktop-uninstall-cleanup / session-control
+│   ├── guide/       入门：quickstart / providers / deepseek-chat-import / python-sdk / plugin-market / github-review / schedule / mcp-memory / network-proxy / public-deployments / desktop-uninstall-cleanup / session-control / computer-use（自动电脑操作 CUA）/ computer-use-mcp
 │   ├── develop/     basic(第一个插件/tool/config/publish)、framework(生命周期/服务/事件)、
 │   │                practice(能力分层/LLM适配器/动态装配)、cordis-tutorial(7章)
 │   ├── reference/   index(架构)、cordis-primer、capability-seams、agent-lifecycle、
@@ -25,7 +25,7 @@ kb/
 │   │                subsystems/(47，如 session / tools / settings；office-kit、account 在 extra/subsystems/)
 │   └── en/          英文站镜像（结构与中文站一致）
 ├── extra/           仓库内未发布到站点的补充文档（{{KB_EXTRA}} 篇）：glossary、defensive-patterns/、core-guidelines/、
-│                    module-graph、testing、postmortem/、i18n/、cookbook 与 subsystems 扩展、
+│                    testing、postmortem/、i18n/、cookbook 与 subsystems 扩展、
 │                    upgrade-guide/(各版本升级指南)、persistence-changes/(持久化格式变更)、session-format-status
 ├── meta/
 │   ├── topics.md    ★ 主题导航：任务场景 → 要读的文件（先用这个）
@@ -47,7 +47,7 @@ kb/
 
 - **中文优先**：默认读 `site/` 下中文文件；需要英文原文时读 `site/en/` 对应路径。
 - **知识库是上游 master 快照，可能领先宿主**：文档或升级指南里写「已移除 / 已改名」的 API，在当前宿主上可能仍然存在。判断某个 API 在宿主上是否可用，以宿主实际安装包为准（版本探测见 `dsh-upgrade-assistant` 技能）。`extra/upgrade-guide/vX/` 收录的是 **vX 之后引入**的变更，不是 vX 已含的变更。
-- **大文件局部读**：`site/reference/persistence-catalog.md`（约 413KB）、`site/reference/config-catalog.md`（约 355KB）、`extra/subsystems/forge.zh.md`、`extra/module-graph.md`、`site/reference/tool-catalog.md` 等超过 100KB，先用 grep 定位再用 `dsh_kb_read` 按行号窗口读，禁止整读。
+- **大文件局部读**：`site/reference/persistence-catalog.md`（约 399KB）、`site/reference/config-catalog.md`（约 345KB）、`extra/subsystems/forge.zh.md`（约 188KB）、`site/reference/tool-catalog.md`（约 118KB）等超过 100KB，先用 grep 定位再用 `dsh_kb_read` 按行号窗口读，禁止整读。
 - **代码示例可直接引用**：文档中的 `apply(ctx)` 插件骨架、`ctx.tools.register`、`inject` 声明等可直接用于新代码；引用前仍按上一条核对宿主是否已有该 API。
 - **常见检索关键词**：`ctx.effect`、`ctx.on`、`ctx.tools.register`、`inject`、`Service Definition`、`cordis.yml`、`SessionEventMap`、`Branded`。
 

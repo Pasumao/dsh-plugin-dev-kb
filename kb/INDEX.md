@@ -1,6 +1,6 @@
 # DeepSeek Harness 文档索引
 
-> 由 `scripts/rebuild-index.mjs` 自动生成。共 206 个站点页面（中英双语），另有 842 个补充文档在 `extra/`。
+> 由 `scripts/rebuild-index.mjs` 自动生成。共 204 个站点页面（中英双语），另有 864 个补充文档在 `extra/`。
 
 ## 中文站点（根路径）
 
@@ -122,7 +122,6 @@
 | Web Client 架构 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web-client](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web-client) | `site/reference/subsystems/web-client.md` |
 | HTTP 服务器 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web-server](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web-server) | `site/reference/subsystems/web-server.md` |
 | Web 访问 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web) | `site/reference/subsystems/web.md` |
-| 工作流 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/workflow](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/workflow) | `site/reference/subsystems/workflow.md` |
 | 工作区 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/workspace](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/workspace) | `site/reference/subsystems/workspace.md` |
 | 工具 Schema 目录 | [https://deepseek-harness.github.io/deepseek-harness/reference/tool-catalog](https://deepseek-harness.github.io/deepseek-harness/reference/tool-catalog) | `site/reference/tool-catalog.md` |
 | 工具执行流水线 | [https://deepseek-harness.github.io/deepseek-harness/reference/tool-execution-pipeline](https://deepseek-harness.github.io/deepseek-harness/reference/tool-execution-pipeline) | `site/reference/tool-execution-pipeline.md` |
@@ -237,12 +236,11 @@
 | Web Client architecture | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web-client](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web-client) | `site/en/reference/subsystems/web-client.md` |
 | HTTP Server | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web-server](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web-server) | `site/en/reference/subsystems/web-server.md` |
 | Web Access | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/web) | `site/en/reference/subsystems/web.md` |
-| Workflow | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/workflow](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/workflow) | `site/en/reference/subsystems/workflow.md` |
 | Workspaces | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/workspace](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/workspace) | `site/en/reference/subsystems/workspace.md` |
 | Tool Schema Catalog | [https://deepseek-harness.github.io/deepseek-harness/en/reference/tool-catalog](https://deepseek-harness.github.io/deepseek-harness/en/reference/tool-catalog) | `site/en/reference/tool-catalog.md` |
 | Tool Execution Pipeline | [https://deepseek-harness.github.io/deepseek-harness/en/reference/tool-execution-pipeline](https://deepseek-harness.github.io/deepseek-harness/en/reference/tool-execution-pipeline) | `site/en/reference/tool-execution-pipeline.md` |
 
 ---
 
-*站点页面：206（中文 103，英文 103）*
+*站点页面：204（中文 102，英文 102）*
 

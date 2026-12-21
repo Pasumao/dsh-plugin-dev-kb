@@ -115,7 +115,6 @@ en/reference/subsystems/user-questions.md
 en/reference/subsystems/web-client.md
 en/reference/subsystems/web-server.md
 en/reference/subsystems/web.md
-en/reference/subsystems/workflow.md
 en/reference/subsystems/workspace.md
 en/reference/tool-catalog.md
 en/reference/tool-execution-pipeline.md
@@ -200,7 +199,6 @@ reference/subsystems/user-questions.md
 reference/subsystems/web-client.md
 reference/subsystems/web-server.md
 reference/subsystems/web.md
-reference/subsystems/workflow.md
 reference/subsystems/workspace.md
 reference/tool-catalog.md
 reference/tool-execution-pipeline.md
