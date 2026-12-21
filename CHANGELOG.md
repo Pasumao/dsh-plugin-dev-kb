@@ -27,8 +27,9 @@
   `subsystems/workflow`），子系统速查补 `computer-use`，使用指南段补两篇 CUA 指南，
   大文件清单按实测更正（persistence-catalog 399KiB、config-catalog 345KiB、forge.zh 188KiB、tool-catalog 118KiB）。
 - `skills/dsh-plugin-dev-kb.md`：目录树去掉 `module-graph`，guide 清单补 CUA 两篇，大文件清单同上更正。
-- README / README.en / package.json：页数、篇数、索引数更正为 204 / 864 / 1071；
-  补充文档类目里的「模块图」随上游删除改为「UI 规范」。
+- `kb/README.md`：目录树去掉 `module-graph`，guide 清单补 CUA 两篇。
+- README / README.en / package.json：页数、篇数、索引数更正为 204 / 864 / 1071，
+  索引构建耗时按实测更正为约 0.5s；补充文档类目里的「模块图」随上游删除改为「UI 规范」。
 
 ### 对本机的意义
 

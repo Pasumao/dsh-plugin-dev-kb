@@ -78,7 +78,7 @@ No configuration required — it works right after installation:
 
 - Reads no environment variables, needs no API key / token, writes no config files;
 - After mounting, the 4 skills (`skills/dsh-plugin-dev-kb.md` and friends) enter the available skills list at session startup and take effect automatically;
-- The two tools `dsh_kb_search` / `dsh_kb_read` are registered at host startup and build their index on first call (about 0.4s for the Chinese index, once);
+- The two tools `dsh_kb_search` / `dsh_kb_read` are registered at host startup and build their index on first call (about 0.5s for the Chinese index, once);
 - The two switches are independent; with both `false` only the skills remain. To turn them off, add an override
   row with **the same id as this plugin's bundle row** to the profile's `cordis.patch.yml`
   (or the `$DSH_HOME/cordis.patch.yml` shared by all profiles):

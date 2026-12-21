@@ -82,7 +82,7 @@
 
 - 不读取环境变量，不需要 API Key / token，不写配置文件；
 - 挂载后 `skills/dsh-plugin-dev-kb.md` 等 4 个技能在会话启动时进入可用技能列表，自动生效；
-- `dsh_kb_search` / `dsh_kb_read` 两个工具随宿主启动注册，首次调用时构建索引（中文索引约 0.4s，仅首次）；
+- `dsh_kb_search` / `dsh_kb_read` 两个工具随宿主启动注册，首次调用时构建索引（中文索引约 0.5s，仅首次）；
 - 两个开关相互独立，都为 `false` 时只保留技能。要关闭，在 profile 的 `cordis.patch.yml`
   （或各 profile 共享的 `$DSH_HOME/cordis.patch.yml`）里用**与本插件 bundle 行相同的 id** 写一条覆盖行：
 
