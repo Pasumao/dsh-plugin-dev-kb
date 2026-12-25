@@ -1,5 +1,39 @@
 # Changelog
 
+## [1.9.2] - 2026-12-25
+
+知识库内容同步批：`npm run refresh-kb` 把 `kb/` 刷新至上游 master @ `e018ed8`（2026-12-23，含为 DSH 0.4.0-alpha.1
+备料的 cordis 4.2.2-alpha.3 家族）。**插件代码零改动**；本批的实际意义是**补上了 0.3.0-rc.4 的官方升级指南**
+（上一批 1.9.1 刷新时上游还没撰写）。selfcheck / smoke 201 项 / kb-eval 29 条全绿。
+
+### 内容变化（`9e7a095` → `e018ed8`）
+
+- **补充文档 864 → 920 篇**（站点镜像无变化：仍 204 页 / 24 张图）：
+  - **新增 `upgrade-guide/v0.3.0-rc.4/`：13 项变更共 26 篇**——agent-factory-start、agent-request-finish-event、
+    compaction-basic-retain-keys、compaction-summary-output-room、credentials-required-at-startup、
+    cua-normalized-coordinates、cua-system-input-requests、forge-worktree-split、session-directory-readers、
+    session-persistence-deletion-members、ssh-connect-timeout、subagent-results、tool-registry-selector。
+  - **新增 `upgrade-guide/v0.4.0-alpha.1/`：11 项变更共 22 篇**——agent-carrier、auxiliary-models、
+    cordis-associate-colon、cordis-event-options、job-registry-detach、new-file-preview-removal、
+    pi-ai-1-11-model-catalog、subagent-parent-options、workspace-client-environments、
+    workspace-environment、workspace-identity-by-id。
+  - **新增 4 条持久化变更记录共 8 篇**：2026-12-10 environment-change-event、
+    2026-12-13 compaction-summary-request-omissions、2026-12-21 response-identifiers、
+    2026-12-23 max-tokens-lowered-cap。
+- **索引 1071 → 1127 文件**（中文索引 537 → 565，构建约 0.5s）。
+
+### 配套更正
+
+- README / README.en / package.json / `kb/meta/topics.md` / 技能正文：篇数与索引数更正为 920 / 1127、中文索引 565；
+  大文件清单按实测更正（persistence-catalog 403KiB、config-catalog 350KiB、forge.zh 176KiB、tool-catalog 117KiB）。
+
+### 对本机的意义
+
+已装机宿主为 dsh `0.3.0-rc.5`（2026-12-23 更新，走 npm `next` 通道；`latest` 仍是 `0.3.0-rc.4`、`alpha` 为 `0.4.0-alpha.1`）。
+本批补上的 **rc.4 十三项指南就是 rc.3 → rc.4 的破坏点清单**（凭据启动校验、CUA 坐标归一与系统输入请求、
+会话目录读取器、持久化删除成员、subagent 结果、工具注册选择器等）；**rc.5 的官方指南上游尚未撰写**，
+需要时按站点镜像与 release notes 核对。`dsh-upgrade-assistant` 与版本感知横幅会优先命中 rc.4 / 0.4.0-alpha.1 目录。
+
 ## [1.9.1] - 2026-12-21
 
 知识库内容同步批：`npm run refresh-kb` 把 `kb/` 刷新至上游 master @ `9e7a095`（2026-12-17，含 dsh 0.3.0-rc.4 发布同步）。

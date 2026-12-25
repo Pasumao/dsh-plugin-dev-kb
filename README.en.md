@@ -13,7 +13,7 @@
 
 [中文](./README.md) | **English**
 
-> **204-page official mirror · 864 exclusive supplementary docs · weekly auto-sync from upstream · 0 runtime dependencies**
+> **204-page official mirror · 920 exclusive supplementary docs · weekly auto-sync from upstream · 0 runtime dependencies**
 
 **The official docs at your side whenever you write dsh plugins**: the entire content of the DeepSeek Harness official documentation site
 <https://deepseek-harness.github.io/deepseek-harness/> is organized into a form natively usable by dsh —
@@ -27,7 +27,7 @@ Since 1.8.0 it also ships a version-aware banner plus the `dsh_kb_read` tool (to
 
 - **Complete site mirror**: the official docs (VitePress) are generated as a projection of the raw Markdown in
   `docs/` of the `deepseek-ai/deepseek-harness` repository (links rewritten to site routes, verbatim identical to the live site). 204 pages in Chinese and English combined.
-- **Supplementary docs**: 864 development references from the repo's `docs/` that were not published to the site (glossary, defensive patterns, coding guidelines, UI specs, testing strategy, incident postmortems, i18n specs, upgrade guides, persistence changes, etc.) — this is **exclusive content from the official repo that you won't find on the live site**.
+- **Supplementary docs**: 920 development references from the repo's `docs/` that were not published to the site (glossary, defensive patterns, coding guidelines, UI specs, testing strategy, incident postmortems, i18n specs, upgrade guides, persistence changes, etc.) — this is **exclusive content from the official repo that you won't find on the live site**.
 - **Agent-friendly**: the `skills/dsh-plugin-dev-kb.md` skill lets dsh auto-load it during plugin development tasks, providing the knowledge base location,
   topic navigation, and search strategy; `kb/meta/topics.md` maps task scenarios to the files to read; `kb/meta/search-index.json` provides full search coverage.
 - **Development sandbox**: the `skills/dsh-dev-sandbox.md` skill provides a self-built isolated sandbox-profile workflow (the agent picks the sandbox name per task, never colliding with your main profile) — initialization (compatibility gate / link: mount), background startup on a free port, autonomous restarts, headless smoke verification; the whole loop is agent-driven and never asks the user to restart.
@@ -38,7 +38,7 @@ Since 1.8.0 it also ships a version-aware banner plus the `dsh_kb_read` tool (to
   documentation site, extra docs → GitHub blob). API-name queries (`ctx.tools.register`, `SessionEventMap`)
   weight reference docs above guideline / postmortem docs; supports `scope: api` (search only
   API-signature/catalog docs), `lang: en`, and an empty query returning topic navigation. The index is built
-  lazily in memory (537 files in the Chinese index, built in roughly 0.5s, sub-millisecond per query), read-only.
+  lazily in memory (565 files in the Chinese index, built in roughly 0.5s, sub-millisecond per query), read-only.
 - **zh↔en term bridge (since 1.9.0)**: a Chinese query can reach docs whose title / path is English
   (设置 → settings), and an English query can score Chinese bodies; expanded terms carry low weight
   (body 0.35, title/path 0.9) and only add recall. It is still term matching — **not semantic (vector) search**.
@@ -55,7 +55,7 @@ Since 1.8.0 it also ships a version-aware banner plus the `dsh_kb_read` tool (to
 
 - **Complete mirror of the official docs**: the entire content of the deepseek-ai/deepseek-harness official documentation site, organized into a form natively usable by dsh,
   204 pages in Chinese and English combined, links rewritten to site routes, verbatim identical to the live site;
-- **Repo supplementary docs**: 864 development references not published to the site (glossary, defensive patterns, coding guidelines, UI specs, testing strategy, incident postmortems, i18n specs, upgrade guides, persistence changes, etc.);
+- **Repo supplementary docs**: 920 development references not published to the site (glossary, defensive patterns, coding guidelines, UI specs, testing strategy, incident postmortems, i18n specs, upgrade guides, persistence changes, etc.);
 - **Weekly auto-sync**: a GitHub Action refreshes the knowledge base from upstream master on schedule (see the "kb sync" badge above for the sync date and commit);
 - **Agent-friendly**: the `dsh-plugin-dev-kb` skill lets dsh auto-load the knowledge base during plugin development tasks;
   the `dsh_kb_search` tool locates docs in a single call; `kb/meta/topics.md` maps task scenarios to the files to read, and `kb/meta/search-index.json` provides full search coverage;
@@ -153,7 +153,7 @@ dsh-plugin-dev-kb/
 │   ├── extra/         repo supplementary docs: glossary, defensive-patterns, core-guidelines, upgrade-guide/, persistence-changes/, postmortem/, i18n/ …
 │   ├── meta/
 │   │   ├── topics.md         ★ topic navigation: task scenario → files
-│   │   ├── search-index.json full index (1071 files)
+│   │   ├── search-index.json full index (1127 files)
 │   │   ├── source.json       source commit / time / stats
 │   │   └── site-pages.txt    list of live site pages
 │   ├── INDEX.md        site URL ↔ local file mapping

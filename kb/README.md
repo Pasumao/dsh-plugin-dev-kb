@@ -89,5 +89,5 @@ node scripts/rebuild-index.mjs
 ## 统计
 
 - 站点页面：204 个 Markdown，24 张图片
-- 补充文档：864 个 Markdown（`extra/`）
-- 来源 commit：`9e7a0955611d0ce6ad198b8b750cbb90ee1d120b`（master，2026-12-21 同步）
+- 补充文档：920 个 Markdown（`extra/`）
+- 来源 commit：`e018ed8b99eca2bef24dcd5299146e4e9ab002c4`（master，2026-12-25 同步）

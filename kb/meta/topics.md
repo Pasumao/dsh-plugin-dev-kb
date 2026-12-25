@@ -84,6 +84,6 @@
 - `extra/persistence-changes/`（持久化格式变更记录与历史格式，含 releases/、historical-formats/）
 
 ## 检索技巧
-- 全量索引：`meta/search-index.json`（1071 个文件的 path/url/title/字符数）
-- 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 399KiB，最大）、`site/reference/config-catalog.md`（约 345KiB）、`extra/subsystems/forge.zh.md`（约 188KiB）、`site/reference/tool-catalog.md`（约 118KiB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 180KiB 以上
+- 全量索引：`meta/search-index.json`（1127 个文件的 path/url/title/字符数）
+- 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 403KiB，最大）、`site/reference/config-catalog.md`（约 350KiB）、`extra/subsystems/forge.zh.md`（约 176KiB）、`site/reference/tool-catalog.md`（约 117KiB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 180KiB 以上
 - 常用检索关键词：`ctx.effect`、`ctx.on`、`ctx.tools.register`、`inject`、`Service Definition`、`cordis.yml`、`SessionEventMap`
