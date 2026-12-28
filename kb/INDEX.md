@@ -1,6 +1,6 @@
 # DeepSeek Harness 文档索引
 
-> 由 `scripts/rebuild-index.mjs` 自动生成。共 204 个站点页面（中英双语），另有 920 个补充文档在 `extra/`。
+> 由 `scripts/rebuild-index.mjs` 自动生成。共 206 个站点页面（中英双语），另有 956 个补充文档在 `extra/`。
 
 ## 中文站点（根路径）
 
@@ -101,6 +101,7 @@
 | 会话投影 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-projection](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-projection) | `site/reference/subsystems/session-projection.md` |
 | 会话查询 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-query](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-query) | `site/reference/subsystems/session-query.md` |
 | 会话引用 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-reference](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-reference) | `site/reference/subsystems/session-reference.md` |
+| 会话搜索 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-search](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-search) | `site/reference/subsystems/session-search.md` |
 | 遥测（telemetry） | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-telemetry](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-telemetry) | `site/reference/subsystems/session-telemetry.md` |
 | 会话标题 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-title](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session-title) | `site/reference/subsystems/session-title.md` |
 | 会话 | [https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/session) | `site/reference/subsystems/session.md` |
@@ -215,6 +216,7 @@
 | Session Projections | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-projection](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-projection) | `site/en/reference/subsystems/session-projection.md` |
 | Session Query | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-query](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-query) | `site/en/reference/subsystems/session-query.md` |
 | Session References | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-reference](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-reference) | `site/en/reference/subsystems/session-reference.md` |
+| Session Search | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-search](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-search) | `site/en/reference/subsystems/session-search.md` |
 | SessionTelemetryBackend | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-telemetry](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-telemetry) | `site/en/reference/subsystems/session-telemetry.md` |
 | Session Titles | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-title](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session-title) | `site/en/reference/subsystems/session-title.md` |
 | Sessions | [https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/session) | `site/en/reference/subsystems/session.md` |
@@ -242,5 +244,5 @@
 
 ---
 
-*站点页面：204（中文 102，英文 102）*
+*站点页面：206（中文 103，英文 103）*
 

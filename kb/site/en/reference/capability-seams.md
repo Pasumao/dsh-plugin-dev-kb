@@ -76,6 +76,12 @@ flowchart LR
   pkg_forge_gitlab["forge-gitlab"]
   pkg_experimental_forge_session["experimental-forge-session"]
   pkg_experimental_client_ui_forge["experimental-client-ui-forge"]
+  svc_forge_status["ctx.forge.status<br/>Change request status polling"]
+  svc_forge_actions["ctx.forge.actions<br/>Change request actions"]
+  svc_forge_code["ctx.forge.code<br/>Change request code reads"]
+  svc_forge_review["ctx.forge.review<br/>Change request reviews"]
+  svc_forge_discussion["ctx.forge.discussion<br/>Change request discussion"]
+  svc_forge_viewer["ctx.forge.viewer<br/>Signed-in user change request lists"]
   svc_forgeSession["ctx.forgeSession<br/>Session change request bindings"]
   svc_forgePanel["ctx.forgePanel<br/>Forge panel Remote"]
   pkg_experimental_worktree["experimental-worktree"]
@@ -248,6 +254,9 @@ flowchart LR
   svc_sessionQuery["ctx.sessionQuery<br/>Session reads, traces, filters, and search"]
   pkg_session_reference["session-reference"]
   pkg_tool_session_query["tool-session-query"]
+  pkg_session_search["session-search"]
+  svc_sessionSearch["ctx.sessionSearch<br/>Standalone session full-text search"]
+  pkg_session_search_sqlite["session-search-sqlite"]
   pkg_file_reference["file-reference"]
   svc_fileReferences["ctx.fileReferences<br/>File reference discovery"]
   svc_sessionReferenceResolver["ctx.sessionReferenceResolver<br/>Cross-session snapshot preparation"]
@@ -383,8 +392,6 @@ flowchart LR
   pkg_client_hmr["client-hmr"]
   pkg_web_app["web-app"]
   svc_webApp["ctx.webApp<br/>Served Web GUI"]
-  pkg_client_config["client-config"]
-  svc_config["ctx.config<br/>Browser synced configuration lookup"]
   svc_clientModules["ctx.clientModules<br/>Client plugin graph host"]
   pkg_webhook["webhook"]
   svc_webhookRuntime["ctx.webhookRuntime<br/>Webhook rule runtime"]
@@ -425,12 +432,10 @@ flowchart LR
   pkg_bash_sandbox --> svc_shell
   pkg_browser_use --> svc_browserUse
   pkg_cli_account --> svc_cliAccounts
-  pkg_client_config --> svc_config
   pkg_client_connection --> svc_connection
   pkg_client_connection --> svc_connection_authentication
   pkg_client_file_upload --> svc_fileUploads
   pkg_client_modules --> svc_clientModules
-  pkg_client_modules --> svc_config
   pkg_client_product_analytics --> svc_productAnalytics
   pkg_client_remote_connection --> svc_remoteConnection
   pkg_client_ui_connector_account --> svc_connectorAccounts
@@ -477,6 +482,12 @@ flowchart LR
   pkg_experimental_computer_use_cua_driver_mcp --> svc_computerUse
   pkg_experimental_computer_use_cua_driver_native --> svc_computerUse
   pkg_experimental_forge --> svc_forge
+  pkg_experimental_forge --> svc_forge_actions
+  pkg_experimental_forge --> svc_forge_code
+  pkg_experimental_forge --> svc_forge_discussion
+  pkg_experimental_forge --> svc_forge_review
+  pkg_experimental_forge --> svc_forge_status
+  pkg_experimental_forge --> svc_forge_viewer
   pkg_experimental_forge_github --> svc_forge
   pkg_experimental_forge_session --> svc_forgeSession
   pkg_experimental_liveshare --> svc_liveshareShares
@@ -551,6 +562,8 @@ flowchart LR
   pkg_session_query --> svc_sessionQuery
   pkg_session_query_sqlite --> svc_sessionQuery
   pkg_session_reference --> svc_sessionReferenceResolver
+  pkg_session_search --> svc_sessionSearch
+  pkg_session_search_sqlite --> svc_sessionSearch
   pkg_session_telemetry --> svc_sessionTelemetry
   pkg_session_telemetry_otel --> svc_sessionTelemetry
   pkg_session_title --> svc_sessionTitle
@@ -671,6 +684,13 @@ flowchart LR
   svc_forge --> pkg_experimental_client_ui_forge
   svc_forge --> pkg_experimental_forge_session
   svc_forgeSession --> pkg_experimental_client_ui_forge
+  svc_forge_actions --> pkg_experimental_client_ui_forge
+  svc_forge_code --> pkg_experimental_client_ui_forge
+  svc_forge_discussion --> pkg_experimental_client_ui_forge
+  svc_forge_review --> pkg_experimental_client_ui_forge
+  svc_forge_status --> pkg_experimental_client_ui_forge
+  svc_forge_status --> pkg_experimental_forge_session
+  svc_forge_viewer --> pkg_experimental_client_ui_forge
   svc_fs --> pkg_tool_fs
   svc_headlessStartup --> pkg_headless
   svc_hmr --> pkg_app_boot
@@ -730,6 +750,8 @@ flowchart LR
   svc_sessionProjections --> pkg_tool_todo
   svc_sessionQuery --> pkg_session_reference
   svc_sessionQuery --> pkg_tool_session_query
+  svc_sessionSearch --> pkg_api_session_controller
+  svc_sessionSearch --> pkg_tool_session_query
   svc_sessionStatus --> pkg_client_ui_session_status
   svc_sessions --> pkg_agent
   svc_sessions --> pkg_agent_loop
@@ -844,7 +866,13 @@ flowchart LR
 | `ctx.profileContext` | `core` | [`app-boot`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/boot/app-boot) | - | [`plugin-manager`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/boot/plugin-manager) | - | The dsh launcher supplies data-only profile locations and composition inputs; reload scheduling belongs to dsh-hmr. |
 | `ctx.connection` | `core` | [`client-connection`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/connection) | - | [`api-gateway`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/gateway), [`host-frontend-static`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/frontend-static) | - | Applies source policy and shared HTTP request dispatch; credential verification belongs to ConnectionAuthentication, and API adapters register endpoints and streams. |
 | `ctx.connection.authentication` | `seam` | [`client-connection`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/connection) | [`host-authentication-token`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/authentication-token), [`host-authentication-desktop`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/authentication-desktop) | [`client-connection`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/connection) | - | Tries scope-owned credential verifiers in registration order and returns the first live Peer; transport source policy and business authorization stay with their consumers. |
-| `ctx.forge` | `seam` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | [`experimental-forge-github`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-github), [`forge-gitlab`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-gitlab) | [`experimental-forge-session`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-session), [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Providers map remote and change request URLs, look up change requests by head branch, and read status in batches; watchers of one change request share one polling loop. |
+| `ctx.forge` | `seam` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | [`experimental-forge-github`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-github), [`forge-gitlab`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-gitlab) | [`experimental-forge-session`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-session), [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Providers register here; the registry maps remote and change request URLs, looks up change requests by head branch, and probes whether a host is ready. |
+| `ctx.forge.status` | `service` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | - | [`experimental-forge-session`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-session), [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Watches snapshots and briefs through the polling loop the forge registry shares among watchers, and reads complete checks on demand. |
+| `ctx.forge.actions` | `service` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | - | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Delegates changes to a change request itself, such as marking ready, merging, branch updates, check reruns, and review requests, to its provider and polls the change request afterwards. |
+| `ctx.forge.code` | `service` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | - | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Reads diffs, commits, comparisons, merge bases, and file texts of a change request through its provider. |
+| `ctx.forge.review` | `service` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | - | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Reads and writes review threads, submits reviews, and keeps viewed marks through the provider, announcing each accepted change. |
+| `ctx.forge.discussion` | `service` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | - | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Reads the description and activity of a change request and adds conversation comments through its provider. |
+| `ctx.forge.viewer` | `service` | [`experimental-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge) | - | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Names the providers that list the signed-in user’s change requests and reads and counts those lists. |
 | `ctx.forgeSession` | `service` | [`experimental-forge-session`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/forge-session) | - | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | A Session projection derives bindings from shell results and binding records and publishes their URLs without status to clients; push results trigger head-branch discovery, and Session watchers poll bound change requests through the forge registry. |
 | `ctx.forgePanel` | `service` | [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | - | - | Streams one panel state per followed Session: Git inspection using Session permissions, the recognized code host and its sign-in, and the bound change requests with polled status. |
 | `ctx.worktrees` | `seam` | [`experimental-worktree`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/worktree) | [`experimental-worktree`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/worktree) | [`experimental-tool-worktree`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/tool-worktree), [`client-ui-worktree`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-worktree), [`experimental-client-ui-forge`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/client-ui-forge) | - | Explicit experimental creation from a pinned local commit, and the request, creation, and restoration of the worktree a new Session starts in. Existing write permissions govern checkout and shared Git metadata; the working-directory service owns the resulting Session directory. |
@@ -907,7 +935,8 @@ flowchart LR
 | `ctx.messageFeedback` | `core` | [`message-feedback`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/feedback/message-feedback) | - | - | - | Owns per-assistant-message feedback in the canonical Session log, target validation, per-item compare-and-set, and the Host unary Remote contract. Feedback stays outside model history; log export follows the consumer policy. |
 | `ctx.sessionFeedback` | `core` | [`command-feedback`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/feedback/command-feedback) | - | - | - | Records one Session-level remark with its category as a log-only feedback/record event on a live Session through the Host unary Remote contract; the /feedback command shares the same producer. |
 | `ctx.workspaceRegistry` | `core` | [`workspace`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/workspace/workspace) | - | [`api-workspace-controller`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/workspace-controller), [`api-session-controller`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/session-controller) | - | Owns WorkspaceId-branded records over the domain facility; stable sessionIds accounts drive Host RPC and GUI projections. |
-| `ctx.sessionQuery` | `seam` | [`session-query`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-query/session-query) | [`session-query-sqlite`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-query/session-query-sqlite) | [`session-reference`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/context/session-reference), [`tool-session-query`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/tool-session-query) | - | The interface supplies exact reads, filters, and traces; its concrete backend adds full-text reconciliation, ranking, snippets, and cursor generations, while the model consumer owns workspace authority and cursor-free rendering. |
+| `ctx.sessionQuery` | `seam` | [`session-query`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-query/session-query) | [`session-query-sqlite`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-query/session-query-sqlite) | [`session-reference`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/context/session-reference), [`tool-session-query`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/tool-session-query) | - | The interface supplies exact reads, filters, and traces; its concrete backend adds full-text reconciliation, ranking, snippets, and cursor generations. The model consumer reads traces and events here and searches through ctx.sessionSearch. |
+| `ctx.sessionSearch` | `seam` | [`session-search`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-search/session-search) | [`session-search-sqlite`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-search/session-search-sqlite) | [`api-session-controller`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/session-controller), [`tool-session-query`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/tool-session-query) | - | Declares streamed cross-session, workspace, and single-session full-text search with UTF-16 highlight spans, decoupled from persistence and observation APIs. |
 | `ctx.fileReferences` | `seam` | [`file-reference`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/context/file-reference) | [`file-reference-local`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/context/file-reference-local) | - | - | The interface returns path-only completion candidates within an Agent cwd and owns the `fileReferences` Remote namespace, so providers own namespace access and ranking without reading file contents or adding a transport adapter. |
 | `ctx.sessionReferenceResolver` | `core` | [`session-reference`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/context/session-reference) | - | - | - | Projects bounded current-surface conversation snapshots into durable untrusted message context; host adapters own mention syntax. |
 | `ctx.sessionTitle` | `seam` | [`session-title`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session/session-title) | [`session-title-first-prompt-llm`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session/session-title-first-prompt-llm), [`session-title-all-prompts-llm`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/session-title-all-prompts-llm) | - | - | Owns the deterministic fallback, latest-title fold, and sole optional asynchronous provider registration. |
@@ -954,7 +983,6 @@ flowchart LR
 | `ctx.directoryPicker` | `seam` | [`host-directory-picker`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/directory-picker) | [`host-directory-picker-native`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/directory-picker-native), [`host-directory-picker-browse`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/directory-picker-browse) | [`api-workspace-controller`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/workspace-controller) | - | Discriminated interaction capability: the native backend opens one OS chooser on the host display, the browse backend serves listing/creation primitives for the in-app browser; dual-face backends fill ui-workspace directory-flow slots from their browser halves (no wire advertisement). |
 | `ctx.webServer` | `core` | [`host-webserver`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/webserver) | - | [`client-connection`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/connection), [`client-modules`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/modules), [`client-hmr`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/hmr) | - | Plain node:http carrier: named-route registry, index transform taps, and the static dist fallback; web-transport plugins register their own routes. |
 | `ctx.webApp` | `core` | [`web-app`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/bundle/web-app) | - | [`harness-dev-context`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/context/harness-dev-context) | - | The web-runtime row advertises one URL for its Web GUI: the configured publicUrl, otherwise the listener origin; DSH_WEB_URL, the startup URL, and harness-dev-context read the same value. |
-| `ctx.config` | `service` | [`client-config`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/config) | [`client-modules`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/modules) | - | - | Types-only declaration; the client-modules plugin face provides the read-only lookup of each package's current synced Config. |
 | `ctx.clientModules` | `core` | [`client-modules`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/modules) | - | [`client-hmr`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/hmr) | - | Composes the __DSH_BOOT__ entry graph from an incremental dsh.client scan, serves plugin bundles, and notifies rebuilt/graph-changed subscribers. |
 | `ctx.webhookRuntime` | `core` | [`webhook`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/webhook) | - | [`webhook-github`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/webhook-github) | - | Provider adapters dispatch authenticated deliveries; trusted plugins register independent process-local rules, and the runtime turns non-null results into ordinary Workspace-backed Sessions without delivery or completion state. |
 | `ctx.lsp` | `seam` | [`lsp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/lsp/lsp) | [`lsp-stdio`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/lsp/lsp-stdio) | [`tool-lsp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/lsp/tool-lsp) | - | Provider registration and selection plus normalized query execution over exactly four operations; the seam offers no protocol escape hatch, so a backend translates into the normalized request and result. |

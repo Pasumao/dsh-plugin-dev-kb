@@ -159,6 +159,17 @@ registry: RegistryService
 
 [源码](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/context.ts)
 
+### ctx.std
+
+```ts cordis-catalog
+/** Namespace accessor exposing `std:*` services as `ctx.std.*`. */
+std: Namespace<this, 'std'>
+```
+
+暴露 `std:*` 服务的命名空间访问器，以 `ctx.std.*` 访问。
+
+[源码](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/context.ts)
+
 ## 静态成员
 
 ### Context.root

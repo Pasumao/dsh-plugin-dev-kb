@@ -177,6 +177,40 @@ Throw if the fiber has already been disposed.
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
+### fiber.signal
+
+```ts cordis-catalog
+/**
+ * Abort signal for this fiber, aborted when the fiber starts unloading.
+ */
+get signal(): AbortSignal
+```
+
+Abort signal for this fiber, aborted when the fiber starts unloading.
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
+### fiber.task(callback)
+
+```ts cordis-catalog
+/**
+ * Run `callback` as an active task on this fiber, delaying effect disposal during unloading until the task settles.
+ *
+ * @param callback — the task body, invoked immediately.
+ * @returns a promise for the task's result.
+ * @throws {CordisError} `INACTIVE_EFFECT` when the fiber is not running.
+ */
+task<T>(callback: () => Awaitable<T>): Promise<T>
+```
+
+Run `callback` as an active task on this fiber, delaying effect disposal during unloading until the task settles.
+
+- `callback` — the task body, invoked immediately.
+
+**Returns** a promise for the task's result.
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
 ### fiber.effect(execute, label?)
 
 ```ts cordis-catalog

@@ -94,6 +94,7 @@ en/reference/subsystems/scope.md
 en/reference/subsystems/session-projection.md
 en/reference/subsystems/session-query.md
 en/reference/subsystems/session-reference.md
+en/reference/subsystems/session-search.md
 en/reference/subsystems/session-telemetry.md
 en/reference/subsystems/session-title.md
 en/reference/subsystems/session.md
@@ -178,6 +179,7 @@ reference/subsystems/scope.md
 reference/subsystems/session-projection.md
 reference/subsystems/session-query.md
 reference/subsystems/session-reference.md
+reference/subsystems/session-search.md
 reference/subsystems/session-telemetry.md
 reference/subsystems/session-title.md
 reference/subsystems/session.md
