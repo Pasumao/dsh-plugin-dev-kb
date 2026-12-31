@@ -19,8 +19,8 @@ A fiber is one loaded plugin instance: its lifecycle state, validated config, an
  * `execute` runs immediately; the disposers it produces are collected and
  * run (in reverse order) either when the returned disposer is called or
  * when the fiber unloads, whichever comes first. Calling the disposer twice
- * is a no-op. Throws `CordisError('INACTIVE_EFFECT')` if the fiber is
- * already disposed, and `TypeError` if `execute` returns an invalid shape.
+ * is a no-op. Throws `FiberError('NOT_LIVE')` if the fiber is
+ * not live, and `TypeError` if `execute` returns an invalid shape.
  *
  * @param execute — the effect body; see {@link Effect} for accepted shapes.
  * @param label — effect label shown in `getEffects()` diagnostics.
@@ -32,7 +32,7 @@ effect(execute: () => Effect, label?: string): AsyncDisposable<Promise<void>>
 
 Register a cleanup-aware effect on this fiber.
 
-`execute` runs immediately; the disposers it produces are collected and run (in reverse order) either when the returned disposer is called or when the fiber unloads, whichever comes first. Calling the disposer twice is a no-op. Throws `CordisError('INACTIVE_EFFECT')` if the fiber is already disposed, and `TypeError` if `execute` returns an invalid shape.
+`execute` runs immediately; the disposers it produces are collected and run (in reverse order) either when the returned disposer is called or when the fiber unloads, whichever comes first. Calling the disposer twice is a no-op. Throws `FiberError('NOT_LIVE')` if the fiber is not live, and `TypeError` if `execute` returns an invalid shape.
 
 - `execute` — the effect body; see `Effect` for accepted shapes.
 - `label` — effect label shown in `getEffects()` diagnostics.
@@ -56,18 +56,18 @@ The fiber (plugin runtime instance) that owns this context.
 
 Runtime instance of one plugin application.
 
-A fiber tracks dependency state, raw and effective config, lifecycle effects, and cleanup for the plugin context returned by `ctx.plugin()`.
+A fiber tracks dependency state, raw and effective config, lifecycle effects, and cleanup for the plugin context returned by `ctx.use()`.
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
-### fiber.uid
+### fiber.id
 
 ```ts cordis-catalog
-/** Unique id within the registry; 0 for the root fiber, `null` once disposed. */
-public uid: number | null
+/** Unique registry id preserved across restarts and disposal; 0 for the root fiber. */
+public readonly id: number
 ```
 
-Unique id within the registry; 0 for the root fiber, `null` once disposed.
+Unique registry id preserved across restarts and disposal; 0 for the root fiber.
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
@@ -159,21 +159,75 @@ The plugin's display name, inherited from the nearest named ancestor, else `'roo
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
+### fiber.isLive
+
+```ts cordis-catalog
+/** Whether this fiber accepts new effects and tasks (LOADING or ACTIVE). */
+get isLive()
+```
+
+Whether this fiber accepts new effects and tasks (LOADING or ACTIVE).
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
+### fiber.isReady
+
+```ts cordis-catalog
+/** Whether this fiber provides its services (ACTIVE). */
+get isReady()
+```
+
+Whether this fiber provides its services (ACTIVE).
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
+### fiber.isDisposed
+
+```ts cordis-catalog
+/** Set as soon as permanent disposal starts, even while the fiber is still live. */
+get isDisposed()
+```
+
+Set as soon as permanent disposal starts, even while the fiber is still live.
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
+### fiber.uid
+
+```ts cordis-catalog
+/**
+ * `null` once permanent disposal starts, otherwise {@link Fiber.id}.
+ * @deprecated Use `id` for identity and `isDisposed` for disposal.
+ */
+get uid(): number | null
+```
+
+`null` once permanent disposal starts, otherwise Fiber.id.
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
+### fiber.assertLive()
+
+```ts cordis-catalog
+/** Throw `FiberError('NOT_LIVE')` if this fiber is not live. */
+assertLive(): void
+```
+
+Throw `FiberError('NOT_LIVE')` if this fiber is not live.
+
+[Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
+
 ### fiber.assertActive()
 
 ```ts cordis-catalog
 /**
- * Throw if the fiber has already been disposed.
- *
- * @returns nothing when the fiber is still active.
- * @throws {CordisError} `INACTIVE_EFFECT` when the fiber's uid has been cleared.
+ * Same as {@link Fiber.assertLive}.
+ * @deprecated Use `assertLive()`.
  */
-assertActive()
+assertActive(): void
 ```
 
-Throw if the fiber has already been disposed.
-
-**Returns** nothing when the fiber is still active.
+Same as Fiber.assertLive.
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
@@ -181,12 +235,17 @@ Throw if the fiber has already been disposed.
 
 ```ts cordis-catalog
 /**
- * Abort signal for this fiber, aborted when the fiber starts unloading.
+ * Abort signal for the current execution of this fiber, or an already-aborted signal when not live.
+ *
+ * It aborts synchronously when the fiber starts unloading.
+ * Abort listeners must not change the fiber's state.
  */
 get signal(): AbortSignal
 ```
 
-Abort signal for this fiber, aborted when the fiber starts unloading.
+Abort signal for the current execution of this fiber, or an already-aborted signal when not live.
+
+It aborts synchronously when the fiber starts unloading. Abort listeners must not change the fiber's state.
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
@@ -198,7 +257,7 @@ Abort signal for this fiber, aborted when the fiber starts unloading.
  *
  * @param callback — the task body, invoked immediately.
  * @returns a promise for the task's result.
- * @throws {CordisError} `INACTIVE_EFFECT` when the fiber is not running.
+ * @throws {FiberError} `NOT_LIVE` when the fiber is not live.
  */
 task<T>(callback: () => Awaitable<T>): Promise<T>
 ```
@@ -220,8 +279,8 @@ Run `callback` as an active task on this fiber, delaying effect disposal during 
  * `execute` runs immediately; the disposers it produces are collected and
  * run (in reverse order) either when the returned disposer is called or
  * when the fiber unloads, whichever comes first. Calling the disposer twice
- * is a no-op. Throws `CordisError('INACTIVE_EFFECT')` if the fiber is
- * already disposed, and `TypeError` if `execute` returns an invalid shape.
+ * is a no-op. Throws `FiberError('NOT_LIVE')` if the fiber is
+ * not live, and `TypeError` if `execute` returns an invalid shape.
  *
  * @param execute — the effect body; see {@link Effect} for accepted shapes.
  * @param label — effect label shown in `getEffects()` diagnostics.
@@ -233,7 +292,7 @@ effect(execute: () => Effect, label?: string): AsyncDisposable<Promise<void>>
 
 Register a cleanup-aware effect on this fiber.
 
-`execute` runs immediately; the disposers it produces are collected and run (in reverse order) either when the returned disposer is called or when the fiber unloads, whichever comes first. Calling the disposer twice is a no-op. Throws `CordisError('INACTIVE_EFFECT')` if the fiber is already disposed, and `TypeError` if `execute` returns an invalid shape.
+`execute` runs immediately; the disposers it produces are collected and run (in reverse order) either when the returned disposer is called or when the fiber unloads, whichever comes first. Calling the disposer twice is a no-op. Throws `FiberError('NOT_LIVE')` if the fiber is not live, and `TypeError` if `execute` returns an invalid shape.
 
 - `execute` — the effect body; see `Effect` for accepted shapes.
 - `label` — effect label shown in `getEffects()` diagnostics.
@@ -332,7 +391,7 @@ Wait for current lifecycle work and rethrow startup errors.
  * Dispose and immediately reload this plugin with its current config.
  *
  * @returns a promise resolving once the reload settled.
- * @throws {CordisError} `INACTIVE_EFFECT` when the fiber is already disposed.
+ * @throws {FiberError} `DISPOSED` when the fiber is already disposed.
  */
 async restart()
 ```
@@ -420,27 +479,31 @@ interface EffectMeta {
 
 [Source](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/fiber.ts)
 
-## CordisError
+## FiberError
 
-Framework error with a stable machine-readable code.
+An operation cannot complete in the fiber's current lifecycle state.
 
 ```ts cordis-catalog
-/** Framework error with a stable machine-readable code. */
-class CordisError extends Error {
+/** An operation cannot complete in the fiber's current lifecycle state. */
+class FiberError extends Error {
+  /** Test whether `error` is a `FiberError`, including across separate copies of Cordis. */
+  static readonly is = defineError(this.prototype, 'FiberError')
+
   /**
-   * @param code — the stable error code; also the default message.
+   * @param code — the stable error code.
    * @param message — optional human-readable override.
    */
-  constructor(public code: CordisError.Code, message?: string)
+  constructor(public code: FiberError.Code, message = FiberError.messages[code])
 }
 
-/** Cordis error code definitions. */
-namespace CordisError {
-  export type Code = keyof typeof Code
+/** Fiber error code definitions. */
+namespace FiberError {
+  export type Code = keyof typeof messages
 
-  export const Code = {
-    INACTIVE_EFFECT: 'cannot create effect on inactive context',
-  } as const
+  export const messages = {
+    NOT_LIVE: 'fiber is not live',
+    DISPOSED: 'fiber has been disposed',
+  }
 }
 ```
 

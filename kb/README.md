@@ -18,7 +18,7 @@ kb/
 │   ├── develop/            开发：basic(第一个插件/tool/config/publish)、
 │   │                       framework(生命周期/service/事件)、practice、cordis-tutorial(7 章)
 │   ├── reference/          参考：架构、capability-seams、config-catalog、tool-catalog、
-│   │                       api-gateway、cordis-api、cookbook、subsystems(47 个子系统页)…
+│   │                       api-gateway、cordis-api、cookbook、subsystems(48 个子系统页)…
 │   └── en/                 英文站镜像（/deepseek-harness/en/...），结构同上
 ├── extra/            仓库 docs/ 中未发布到站点的补充文档（开发参考）
 │   ├── glossary.md         术语表（capability seam 等核心概念）
@@ -51,7 +51,7 @@ kb/
    - 插件配置目录 `site/reference/config-catalog.md`；Tool Schema 目录 `site/reference/tool-catalog.md`；持久化事件 `site/reference/persistence-catalog.md`；API Gateway `site/reference/api-gateway.md`（Typert Remote 方法/RPC 约定）
    - Cordis API `site/reference/cordis-api/`（Context / Events / Fiber / Registry / Service / 继承接口面）
    - Cookbook `site/reference/cookbook/`（新增 package / tool / LLM adapter / 设置卡片 / 扩展模式 / 贡献系统消息）
-   - 子系统 `site/reference/subsystems/`（core / scope / session / tools / shell / filesystem / subagent / sandbox / approval / conversation / slots / web-client … 共 47 页）
+   - 子系统 `site/reference/subsystems/`（core / scope / session / tools / shell / filesystem / subagent / sandbox / approval / conversation / slots / web-client … 共 48 页）
 
 ## 更新方法
 
@@ -89,5 +89,5 @@ node scripts/rebuild-index.mjs
 ## 统计
 
 - 站点页面：206 个 Markdown，24 张图片
-- 补充文档：956 个 Markdown（`extra/`）
-- 来源 commit：`a27af8b2726eccfcbdbffc1c79b5100248bb81bc`（master，2026-12-28 同步）
+- 补充文档：992 个 Markdown（`extra/`）
+- 来源 commit：`c66d0951286d8351e85186dc50d660ae2703ba4c`（master，2026-12-31 同步）

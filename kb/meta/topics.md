@@ -46,7 +46,7 @@
 ## 11. 子系统能力速查（按需）
 - 总览：`site/reference/subsystems/index.md`
 - 内核与作用域：`core.md`、`scope.md`
-- 会话与持久化：`session.md`、`session-query.md`、`session-reference.md`、`session-title.md`、`session-projection.md`、`conversation.md`（Conversation Node 渲染）、`persistence.md`、`spill.md`、`session-telemetry.md`
+- 会话与持久化：`session.md`、`session-query.md`、`session-reference.md`、`session-title.md`、`session-projection.md`、`session-search.md`（会话检索服务）、`conversation.md`（Conversation Node 渲染）、`persistence.md`、`spill.md`、`session-telemetry.md`
 - 模型与上下文：`llm-streaming.md`、`token-meter.md`、`system-prompt.md`、`compaction.md`（上下文压缩）
 - 执行与工具：`tools.md`、`shell.md`（Bash）、`subprocess.md`、`terminal.md`（PTY）、`jobs.md`（后台任务）、`filesystem.md`、`lsp.md`、`ptc-runtime.md`（原 code-runtime，dsh 0.2.0 更名）、`web.md`、`skills.md`、`computer-use.md`（自动电脑操作 CUA：桌面应用点击/输入/滚动）、`subagent.md`
 - 策略与交互：`approval.md`（审批）、`permission-presets.md`、`sandbox.md`、`plan.md`（计划模式）、`user-questions.md`、`commands.md`、`goal.md`、`schedule.md`
@@ -84,6 +84,6 @@
 - `extra/persistence-changes/`（持久化格式变更记录与历史格式，含 releases/、historical-formats/）
 
 ## 检索技巧
-- 全量索引：`meta/search-index.json`（1127 个文件的 path/url/title/字符数）
-- 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 403KiB，最大）、`site/reference/config-catalog.md`（约 350KiB）、`extra/subsystems/forge.zh.md`（约 176KiB）、`site/reference/tool-catalog.md`（约 117KiB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 180KiB 以上
+- 全量索引：`meta/search-index.json`（1201 个文件的 path/url/title/字符数）
+- 大文件先用 grep 定位关键行，再 read 局部（或 `dsh_kb_read` 按行号窗口读），不要整读：`site/reference/persistence-catalog.md`（约 403KiB，最大）、`site/reference/config-catalog.md`（约 359KiB）、`extra/subsystems/forge.zh.md`（约 184KiB）、`site/reference/tool-catalog.md`（约 122KiB）；`extra/persistence-changes/historical-formats/` 各版历史格式亦达 180KiB 以上
 - 常用检索关键词：`ctx.effect`、`ctx.on`、`ctx.tools.register`、`inject`、`Service Definition`、`cordis.yml`、`SessionEventMap`

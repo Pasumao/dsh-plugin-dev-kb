@@ -22,7 +22,7 @@ kb/
 │   │                practice(能力分层/LLM适配器/动态装配)、cordis-tutorial(7章)
 │   ├── reference/   index(架构)、cordis-primer、capability-seams、agent-lifecycle、
 │   │                config-catalog、tool-catalog、api-gateway、cordis-api/(6)、cookbook/(6)、
-│   │                subsystems/(47，如 session / tools / settings；office-kit、account 在 extra/subsystems/)
+│   │                subsystems/(48，如 session / tools / settings；office-kit、account 在 extra/subsystems/)
 │   └── en/          英文站镜像（结构与中文站一致）
 ├── extra/           仓库内未发布到站点的补充文档（{{KB_EXTRA}} 篇）：glossary、defensive-patterns/、core-guidelines/、
 │                    testing、postmortem/、i18n/、cookbook 与 subsystems 扩展、
@@ -47,7 +47,7 @@ kb/
 
 - **中文优先**：默认读 `site/` 下中文文件；需要英文原文时读 `site/en/` 对应路径。
 - **知识库是上游 master 快照，可能领先宿主**：文档或升级指南里写「已移除 / 已改名」的 API，在当前宿主上可能仍然存在。判断某个 API 在宿主上是否可用，以宿主实际安装包为准（版本探测见 `dsh-upgrade-assistant` 技能）。`extra/upgrade-guide/vX/` 收录的是 **vX 之后引入**的变更，不是 vX 已含的变更。
-- **大文件局部读**：`site/reference/persistence-catalog.md`（约 403KB）、`site/reference/config-catalog.md`（约 350KB）、`extra/subsystems/forge.zh.md`（约 176KB）、`site/reference/tool-catalog.md`（约 117KB）等超过 100KB，先用 grep 定位再用 `dsh_kb_read` 按行号窗口读，禁止整读。
+- **大文件局部读**：`site/reference/persistence-catalog.md`（约 403KB）、`site/reference/config-catalog.md`（约 359KB）、`extra/subsystems/forge.zh.md`（约 184KB）、`site/reference/tool-catalog.md`（约 122KB）等超过 100KB，先用 grep 定位再用 `dsh_kb_read` 按行号窗口读，禁止整读。
 - **代码示例可直接引用**：文档中的 `apply(ctx)` 插件骨架、`ctx.tools.register`、`inject` 声明等可直接用于新代码；引用前仍按上一条核对宿主是否已有该 API。
 - **常见检索关键词**：`ctx.effect`、`ctx.on`、`ctx.tools.register`、`inject`、`Service Definition`、`cordis.yml`、`SessionEventMap`、`Branded`。
 

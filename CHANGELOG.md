@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.9.3] - 2026-12-31
+
+知识库内容同步批：`npm run refresh-kb` 把 `kb/` 从上游 `e018ed8`（2026-12-23）刷到 `c66d095`（2026-12-29）。
+**插件代码零改动**。本批跨了 dsh 的 **0.3 → 0.4 大版本线**：上游补齐了 0.4.0-alpha.2 / alpha.3、
+0.4.0-rc.2 与 0.4.1-alpha.1 的升级指南，站点新增会话检索（session-search）子系统页。
+selfcheck / smoke 201 项 / kb-eval 29 条全绿。
+
+### 内容变化（`e018ed8` → `c66d095`）
+
+- **站点镜像 204 → 206 页**（图片仍 24 张）：新增 `reference/subsystems/session-search`（会话检索服务，中英各一）。
+- **补充文档 920 → 992 篇**（无删除）：
+  - `upgrade-guide/v0.4.1-alpha.1/`：17 项变更共 34 篇（新目录）
+  - `upgrade-guide/v0.4.0-alpha.2/`：15 项变更共 30 篇（新目录，含 session-search-service、
+    session-search-remote-stream、subagent-fork-step、ptc-remove-execution-mode、forge-service-domains、
+    workspace-session-stop-session-ids、transcript-width-variables、team-menu-default、input-trigger 等）
+  - `upgrade-guide/v0.4.0-rc.2/`：1 项共 2 篇（new-text-file-permissions，新目录）
+  - `upgrade-guide/v0.4.0-alpha.3/`：1 项共 2 篇（llm-type-map-declarations，新目录）
+  - `upgrade-guide/v0.4.0-alpha.1/`：追加 1 项共 2 篇
+  - `persistence-changes/`：新增 2026-12-16 browser-screenshot-css-viewport（中英各一）
+- **索引 1127 → 1201 文件**（中文索引 565 → 602，构建约 0.5s）。
+
+### 配套更正
+
+- README / README.en / package.json / `kb/meta/topics.md` / 技能正文 / `kb/README.md`：页数、篇数、
+  索引数更正为 206 / 992 / 1201、中文索引 602、子系统页 47 → 48；大文件清单按实测更正
+  （config-catalog 359KiB、forge.zh 184KiB、tool-catalog 122KiB；persistence-catalog 仍 403KiB）；
+  topics 的「会话与持久化」一行补 `session-search.md`。
+
+### 对本机的意义
+
+已装机宿主为 dsh **`0.4.0-rc.2`**（2026-12-31 读 `resources/app.asar` 实测；npm `latest`/`next` 均为
+`0.4.0-rc.2`、`alpha` 为 `0.4.1-alpha.1`）——相对上批的 `0.3.0-rc.5` 是**大版本线跳变**。
+本批新增的 0.4.0-alpha.2 / alpha.3 与 0.4.0-rc.2 指南就是 0.3 → 0.4 的破坏点清单；
+**`v0.3.0-rc.5` 与 `v0.4.0-rc.1` 没有对应指南目录**（上游未撰写），这两步的变更需按站点镜像与 release notes 核对。
+
 ## [1.9.2] - 2026-12-25
 
 知识库内容同步批：`npm run refresh-kb` 把 `kb/` 刷新至上游 master @ `e018ed8`（2026-12-23，含为 DSH 0.4.0-alpha.1

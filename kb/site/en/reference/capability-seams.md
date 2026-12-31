@@ -128,6 +128,8 @@ flowchart LR
   pkg_experimental_computer_use_cua_driver_native["experimental-computer-use-cua-driver-native"]
   pkg_cua["cua"]
   svc_cuaAccess["ctx.cuaAccess<br/>Computer Use permission controls"]
+  svc_cuaTools["ctx.cuaTools<br/>Computer use tools for Agent presets"]
+  pkg_tool_cua["tool-cua"]
   svc_cuaPrograms["ctx.cuaPrograms<br/>Computer Use program environments"]
   pkg_cua_mcp["cua-mcp"]
   svc_cuaCompanionLauncher["ctx.cuaCompanionLauncher<br/>Computer Use companion launch"]
@@ -224,11 +226,14 @@ flowchart LR
   pkg_deepseek_auth["deepseek-auth"]
   pkg_deepseek_account["deepseek-account"]
   svc_deepseekAccount["ctx.deepseekAccount<br/>DeepSeek account"]
+  pkg_deepseek_account_notifications["deepseek-account-notifications"]
   pkg_llm_deepseek_account["llm-deepseek-account"]
   svc_deepseekAuth["ctx.deepseekAuth<br/>DeepSeek request authentication"]
   pkg_llm_deepseek_api_key["llm-deepseek-api-key"]
   pkg_web_deepseek_api["web-deepseek-api"]
   pkg_web_search_deepseek["web-search-deepseek"]
+  svc_deepseekAccountNotifications["ctx.deepseekAccountNotifications<br/>DeepSeek account notifications"]
+  pkg_client_ui_account_notifications["client-ui-account-notifications"]
   pkg_authorization["authorization"]
   svc_authorization["ctx.authorization<br/>Authorization flow registry"]
   pkg_client_product_analytics["client-product-analytics"]
@@ -460,9 +465,11 @@ flowchart LR
   pkg_cua --> svc_cuaAccess
   pkg_cua --> svc_cuaCompanionLauncher
   pkg_cua --> svc_cuaPrograms
+  pkg_cua --> svc_cuaTools
   pkg_cua_animations --> svc_appCastOverlays
   pkg_cua_macos --> svc_cuaCompanionLauncher
   pkg_deepseek_account --> svc_deepseekAccount
+  pkg_deepseek_account_notifications --> svc_deepseekAccountNotifications
   pkg_deepseek_auth --> svc_deepseekAuth
   pkg_deepseek_chat_import --> svc_deepseekChatImport
   pkg_deepseek_llm_api_extensions --> svc_deepseekLlmApiExtensions
@@ -659,8 +666,12 @@ flowchart LR
   svc_cuaAccess --> pkg_cua
   svc_cuaCompanionLauncher --> pkg_app_cast
   svc_cuaPrograms --> pkg_cua_mcp
-  svc_deepseekAccount --> pkg_deepseek_auth
+  svc_cuaTools --> pkg_tool_cua
+  svc_deepseekAccount --> pkg_deepseek_account_notifications
+  svc_deepseekAccount --> pkg_deepseek_chat_import
   svc_deepseekAccount --> pkg_llm_deepseek_account
+  svc_deepseekAccountNotifications --> pkg_client_ui_account_notifications
+  svc_deepseekAuth --> pkg_deepseek_account
   svc_deepseekAuth --> pkg_llm_deepseek_account
   svc_deepseekAuth --> pkg_llm_deepseek_api_key
   svc_deepseekAuth --> pkg_web_deepseek_api
@@ -884,6 +895,7 @@ flowchart LR
 | `ctx.browserUse` | `seam` | [`browser-use`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/browser-use/browser-use) | [`experimental-browser-use-playwright-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/browser-use-playwright-mcp), [`experimental-browser-use-chrome-devtools-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/browser-use-chrome-devtools-mcp), [`experimental-browser-use-stagehand-native`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/browser-use-stagehand-native) | [`experimental-browser-use-playwright-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/browser-use-playwright-mcp), [`experimental-browser-use-chrome-devtools-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/browser-use-chrome-devtools-mcp), [`experimental-browser-use-stagehand-native`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/browser-use-stagehand-native) | - | One provider-owned name per service instance. Providers own their tools and browser resources per live Session; the shared service has no browser operation API. |
 | `ctx.computerUse` | `seam` | [`computer-use`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/computer-use) | [`experimental-computer-use-cua-driver-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/computer-use-cua-driver-mcp), [`experimental-computer-use-cua-driver-native`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/computer-use-cua-driver-native) | [`experimental-computer-use-cua-driver-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/computer-use-cua-driver-mcp), [`experimental-computer-use-cua-driver-native`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/computer-use-cua-driver-native) | - | One provider-owned name per service instance. Each provider also owns its model tools; the service has no common action API, runtime selection, or Session workflow lock. |
 | `ctx.cuaAccess` | `core` | [`cua`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua) | - | [`cua`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua) | - | The native provider owns application consent and cancellation; the optional Client page queries and changes those decisions through its Remote. |
+| `ctx.cuaTools` | `core` | [`cua`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua) | - | [`tool-cua`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/tool-cua) | - | A preset mounts the tool, guidance and optional skill together. The native provider owns authorization and the private program runtime. |
 | `ctx.cuaPrograms` | `core` | [`cua`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua) | - | [`cua-mcp`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua-mcp) | - | The provider owns the retained cua_run_code runtime; a host without a model releases one Agent's environment and reads the configured screenshot request target through it. |
 | `ctx.cuaCompanionLauncher` | `seam` | [`cua`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua) | [`cua-macos`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua-macos) | [`app-cast`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/app-cast) | - | The macOS helper application starts its bundled app-cast companion so previews use its Screen Recording grant. |
 | `ctx.appCastOverlays` | `seam` | [`app-cast`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/app-cast) | [`cua-animations`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/cua-animations) | [`app-cast`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/computer-use/app-cast) | - | Plugins publish independent snapshots for keyed Client overlays. The animator supplies pointer motion. |
@@ -923,8 +935,9 @@ flowchart LR
 | `ctx.settings` | `core` | [`settings`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/settings/settings) | - | [`api-settings-controller`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/settings-controller) | - | Forms project volatile Config fields from active profile entries and delegate validated edits to config-editor. Plugins consume their own Config references. |
 | `ctx.subagentModelSelection` | `core` | [`tool-subagent`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/subagent/tool-subagent) | - | [`tool-subagent`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/subagent/tool-subagent) | - | Owns the default-off settings namespace that Agent-scoped delegation tools sample when composing a new top-level Session. |
 | `ctx.credentials` | `seam` | [`credentials`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/credentials/credentials) | [`credentials-local`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/credentials/credentials-local) | [`api-settings-controller`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/api/settings-controller), [`deepseek-auth`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-auth), [`llm-pi-ai`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-pi-ai) | - | Configuration carries references to secrets; providers own the values. Consumers resolve per operation, so a rotated credential reaches the very next request; the settings controller exposes value-free views and write-only storage. |
-| `ctx.deepseekAccount` | `service` | [`deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-account) | - | [`deepseek-auth`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-auth), [`llm-deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-deepseek-account) | - | The Host owns browser authorization and local credentials and releases per-request credentials to DeepSeek request authentication; the account model route registers its running-task report, and UI consumers receive state without tokens. |
-| `ctx.deepseekAuth` | `service` | [`deepseek-auth`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-auth) | - | [`llm-deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-deepseek-account), [`llm-deepseek-api-key`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-deepseek-api-key), [`web-deepseek-api`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/web/web-deepseek-api), [`web-search-deepseek`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/web/web-search-deepseek) | - | Every DeepSeek API consumer names the credential kinds its API accepts; the service orders the API key and the account sign-in by billing, binds each to its deployment, and releases request headers. |
+| `ctx.deepseekAccount` | `service` | [`deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-account) | - | [`deepseek-account-notifications`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-account-notifications), [`deepseek-chat-import`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-chat-import), [`llm-deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-deepseek-account) | - | The Host owns browser authorization and local credentials, registers the account sign-in as a credential source with DeepSeek request authentication, and authorizes the Harness API requests of the notification service and the chat import; the account model route registers its running-task report, and UI consumers receive state without tokens. |
+| `ctx.deepseekAuth` | `service` | [`deepseek-auth`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-auth) | - | [`deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-account), [`llm-deepseek-account`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-deepseek-account), [`llm-deepseek-api-key`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-deepseek-api-key), [`web-deepseek-api`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/web/web-deepseek-api), [`web-search-deepseek`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/web/web-search-deepseek) | - | Every DeepSeek model API consumer names the credential kinds its API accepts; the service orders the API key and the account sign-in by billing, binds each to its deployment, and releases request headers. The account service registers the sign-in as a source. |
+| `ctx.deepseekAccountNotifications` | `service` | [`deepseek-account-notifications`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/account/deepseek-account-notifications) | - | [`client-ui-account-notifications`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/ui-account-notifications) | - | Serves the notification list, one notification's content, and interaction reports of the signed-in account to the browser; each request goes to the Harness API with the authorization the account service releases. |
 | `ctx.authorization` | `seam` | [`authorization`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/credentials/authorization) | - | [`llm-pi-ai`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/llm/llm-pi-ai) | - | Flows are registered by the plugin that knows how to obtain one credential and keyed by the record they write; the seam owns the conversation and the one-attempt-per-key lifecycle, never the protocol. |
 | `ctx.productAnalytics` | `service` | [`client-product-analytics`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/client/product-analytics) | - | - | - | Accepts selected Desktop events, enriches available login identity, and observes live compaction under the live Host collection policy. |
 | `ctx.otel` | `service` | [`otel`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/telemetry/otel) | - | [`host-product-telemetry-otel`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/host/product-telemetry-otel), [`session-telemetry-otel`](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session/session-telemetry-otel) | - | Product analytics and Session feedback adapters create independent reporting channels through one injected service. |

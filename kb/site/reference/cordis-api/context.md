@@ -151,11 +151,11 @@ reflect: ReflectService
 ### ctx.registry
 
 ```ts cordis-catalog
-/** The plugin registry. Its methods are mixed onto `ctx` (`ctx.plugin`, `ctx.inject`). */
+/** The plugin registry. Its methods are mixed onto `ctx` (`ctx.use`, `ctx.inject`). */
 registry: RegistryService
 ```
 
-插件注册表。它的方法会混入 `ctx`（`ctx.plugin`、`ctx.inject`）。
+插件注册表。它的方法会混入 `ctx`（`ctx.use`、`ctx.inject`）。
 
 [源码](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/cordis/src/context.ts)
 
